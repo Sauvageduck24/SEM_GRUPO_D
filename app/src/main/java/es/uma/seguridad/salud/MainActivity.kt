@@ -1,8 +1,11 @@
 package es.uma.seguridad.salud
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
-import android.view.WindowManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.activity.compose.setContent
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
@@ -38,14 +41,36 @@ import es.uma.seguridad.salud.ui.theme.AppSaludTheme
       ========================================================================== */
 
 class MainActivity : FragmentActivity() {
+    private var detallePendiente by mutableStateOf<Int?>(null)
+    private val rutaDetalle = Regex("/[1-9][0-9]{0,9}")
+
+    private fun actualizarEnlace(entrada: Intent) {
+        detallePendiente = entrada.data?.takeIf { uri ->
+            entrada.action == Intent.ACTION_VIEW &&
+                uri.scheme == "appsegura" && uri.encodedAuthority == "detalle" &&
+                uri.encodedQuery == null && uri.encodedFragment == null
+        }?.encodedPath?.takeIf { rutaDetalle.matches(it) }
+            ?.drop(1)?.toIntOrNull()
+    }
+
+    private fun Intent.sinDatosExternos(): Intent = Intent(this).apply {
+        replaceExtras(null as Bundle?)
+        data = null
+        clipData = null
+        selector = null
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        // Compose Navigation solo recibe el ID validado, sin extras externos.
+        super.onNewIntent(intent.sinDatosExternos())
+        actualizarEnlace(intent)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) actualizarEnlace(intent)
+        setIntent(intent.sinDatosExternos())
         super.onCreate(savedInstanceState)
-        // Se conserva de P2.3: miniatura de recientes y capturas en negro.
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE
-        )
+        Resiliencia.comprobar(this)
 
         setContent {
             AppSaludTheme {
@@ -54,7 +79,7 @@ class MainActivity : FragmentActivity() {
 
                 // CAMBIO 3: la navegación sólo se compone si la sesión está abierta
                 PuertaBiometrica(actividad = this@MainActivity, sesion = vistaModelo.sesion) {
-                    Navegacion(vistaModelo)
+                    Navegacion(vistaModelo, detalleExterno = detallePendiente) { detallePendiente = null }
                 }
             }
         }

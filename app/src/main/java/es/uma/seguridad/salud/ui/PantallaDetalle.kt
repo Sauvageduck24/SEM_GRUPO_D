@@ -80,23 +80,28 @@ fun PantallaDetalle(
              * Compara esto con el when de PantallaLogin.kt, que sí tiene un
              * else: allí un estado nuevo pasaría desapercibido.
              */
-            when (estado) {
+            val estadoActual = if (estado is EstadoUi.Exito && estado.datos.id != id) {
+                EstadoUi.Cargando
+            } else {
+                estado
+            }
+            when (estadoActual) {
                 is EstadoUi.Reposo -> CircularProgressIndicator()
                 is EstadoUi.Cargando -> CircularProgressIndicator()
 
                 is EstadoUi.Error -> Text(
-                    text = mensajeDeError(estado.motivo),
+                    text = mensajeDeError(estadoActual.motivo),
                     color = MaterialTheme.colorScheme.error
                 )
 
                 is EstadoUi.Exito -> Column(
                     modifier = Modifier.fillMaxSize().padding(24.dp)
                 ) {
-                    Text(estado.datos.titulo, style = MaterialTheme.typography.titleLarge)
+                    Text(estadoActual.datos.titulo, style = MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.height(12.dp))
-                    Text(estado.datos.contenido, style = MaterialTheme.typography.bodyLarge)
+                    Text(estadoActual.datos.contenido, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(12.dp))
-                    Text(estado.datos.fecha, style = MaterialTheme.typography.labelMedium)
+                    Text(estadoActual.datos.fecha, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }

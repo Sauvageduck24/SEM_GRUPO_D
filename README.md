@@ -4,6 +4,17 @@ Seguridad en Entornos Móviles · Universidad de Málaga.
 
 Somos JADE Salud, el Grupo D del Supergrupo 1. El equipo está formado por Ángel Gallego Güeto, David López Callejón, Jorge de Torres Suárez y Esteban Sánchez Gámez. Nuestro dominio es Salud: historial médico personal.
 
+
+## P3.3 · Endurecimiento
+
+La rama de P3.3 parte del `main` del grupo, que ya incluye P3.2. El [diseño de seguridad](docs/DISENO_SEGURIDAD.md) incluye la lista de verificación y los riesgos que quedan.
+
+Para compilar se necesita JDK 25 y SDK 37. En Windows, `.\gradlew.bat assembleRelease -Pp33Claves=C:/ruta/grupo.properties`. El fichero de firma queda fuera de la entrega. Tiene los campos `almacen`, `alias`, `clave_almacen` y `clave_alias`. Sin él, la compilación genera un APK sin firmar. La huella esperada queda en `Resiliencia.kt` y corresponde al certificado del APK entregado.
+
+Los ZIP de entrega se guardan en `entrega/P3.3/`. La etiqueta `bloque-III` identifica el código de los APK.
+
+La variante `release` confía en las CA del sistema. El paquete de auditoría contiene una variante `verificacion` con los datos ficticios del backend, configurada para `https://127.0.0.1:8443/`. La compilación de verificación usa `-Pp32Verificacion=true`, la CA indicada en `p32LabCa` y los dos pines y la caducidad indicados en `p32LabPinActual`, `p32LabPinReserva` y `p32LabPinCaducidad`.
+
 ## Estado del proyecto · P3.2
 
 La app permite iniciar sesión, cargar el listado de registros de salud, ver el listado en caché si falla la red y abrir el detalle desde la lista o con `appsegura://detalle/{id}`. Solicita el permiso de cámara desde el listado. La captura y el almacenamiento de fotos de informes están pendientes. `FLAG_SECURE` protege el contenido de la ventana frente a capturas y miniaturas del sistema.
@@ -57,7 +68,7 @@ Para compilar `release` con un backend, indicar juntos `p32ReleaseUrl`, `p32Rele
 
 El listado comprueba el permiso al volver de Ajustes y ofrece abrirlos cuando Android deja de mostrar la solicitud. Denegar `CAMERA` mantiene el listado utilizable. La captura de informes y la agenda siguen pendientes. La mejora del permiso y el cifrado de sesión están integrados en la base de P3.1. [Aportación de Esteban en la PR #7](https://github.com/Sauvageduck24/SEM_GRUPO_D/pull/7)
 
-Para reproducir las pruebas específicas en Windows, con un emulador conectado y desbloqueado: `./laboratorio/probar-camara.ps1`. Compila e instala los dos APK, prepara únicamente CAMERA de SaludApp, ejecuta las pruebas y restaura su permiso original. Usa un listado ficticio local, sin login ni backend. Los resultados y el alcance de cada comprobación figuran en el seguimiento enlazado arriba.
+La prueba de cámara corresponde al commit de P3.1 `102da65`. P3.3 retira la solicitud de permiso hasta que se implemente la captura de informes.
 
 ## Planificación inicial (P2.1)
 

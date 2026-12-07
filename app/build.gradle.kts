@@ -1,3 +1,4 @@
+import java.util.Properties
 import java.net.URI
 import java.nio.file.Files
 import java.security.cert.CertificateFactory
@@ -133,6 +134,13 @@ val urlPublicacion = providers.gradleProperty("p32ReleaseUrl")
 val destinoPublicacion = urlHttps(urlPublicacion.getOrElse("https://appsalud.invalid/"))
 val verificarPines = providers.gradleProperty("p32Verificacion").map { it == "true" }.getOrElse(false)
 
+val claves = Properties().apply {
+    val archivo = rootProject.file(providers.gradleProperty("p33Claves").getOrElse("claves.properties"))
+    if (archivo.isFile) archivo.inputStream().use { load(it) }
+}
+
+val reducir = providers.gradleProperty("p33Reducir").getOrElse("true").toBooleanStrict()
+
 android {
     namespace = "es.uma.seguridad.salud"
     compileSdk {
@@ -150,18 +158,34 @@ android {
         buildConfigField("String", "BACKEND_URL", "\"${urlLaboratorio.toASCIIString()}\"")
     }
 
+    signingConfigs {
+        if (claves.isNotEmpty()) {
+            create("publicacion") {
+                storeFile = rootProject.file(claves.getProperty("almacen"))
+                storePassword = claves.getProperty("clave_almacen")
+                keyAlias = claves.getProperty("alias")
+                keyPassword = claves.getProperty("clave_alias")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         create("verificacion") {
             initWith(getByName("debug"))
+            signingConfig = signingConfigs.findByName("publicacion") ?: signingConfigs.getByName("debug")
+            optimization { enable = reducir }
             applicationIdSuffix = ".verificacion"
             isDebuggable = false
             matchingFallbacks += "debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("publicacion")
             buildConfigField("String", "BACKEND_URL", "\"${destinoPublicacion.toASCIIString()}\"")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = reducir
             }
         }
     }

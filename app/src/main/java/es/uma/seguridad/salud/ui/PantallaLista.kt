@@ -34,9 +34,6 @@ fun PantallaLista(
         }
     ) { relleno ->
         Column(Modifier.fillMaxSize().padding(relleno)) {
-            Column(Modifier.padding(horizontal = 16.dp)) {
-                PermisoCamaraInformes()
-            }
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
