@@ -1,0 +1,3 @@
+﻿Instalar y arrancar debug de SaludApp: 4,6 s.
+--------- beginning of main
+12-07 16:29:52.130  4491  4491 W RESILIENCIA: FIRMA DISTINTA DE LA ESPERADA

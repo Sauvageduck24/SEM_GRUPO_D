@@ -1,0 +1,77 @@
+Sin sesión appsegura://detalle/2
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 67
+Complete
+Pantalla: Acceso | Usuario | Contraseña | Entrar
+
+Ausente appsegura://detalle/999999
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 11
+Complete
+Pantalla: Ha ocurrido un error. Inténtalo de nuevo. | Volver | Registro de salud 999999
+
+Texto appsegura://detalle/abc
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 8
+Complete
+Pantalla: Antecedente de prueba | Registro ficticio para el laboratorio, sin datos clínicos reales. | 2026-11-01 | Consulta de prueba | Cita ficticia introducida manualmente. | 2026-11-02 | Mis registros de salud | Recargar | Salir
+
+Negativo appsegura://detalle/-1
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 8
+Complete
+Pantalla: Antecedente de prueba | Registro ficticio para el laboratorio, sin datos clínicos reales. | 2026-11-01 | Consulta de prueba | Cita ficticia introducida manualmente. | 2026-11-02 | Mis registros de salud | Recargar | Salir
+
+Desbordamiento appsegura://detalle/2147483648
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 11
+Complete
+Pantalla: Antecedente de prueba | Registro ficticio para el laboratorio, sin datos clínicos reales. | 2026-11-01 | Consulta de prueba | Cita ficticia introducida manualmente. | 2026-11-02 | Mis registros de salud | Recargar | Salir
+
+Válido con sesión appsegura://detalle/2
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 9
+Complete
+Pantalla: Consulta de prueba | Cita ficticia introducida manualmente. | 2026-11-02 | Volver | Registro de salud 2
+
+Tras cerrar sesión appsegura://detalle/2
+Starting: Intent { act=android.intent.action.VIEW dat=appsegura://detalle/... pkg=es.uma.seguridad.salud.verificacion }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity
+TotalTime: 0
+WaitTime: 11
+Complete
+Pantalla: Acceso | Usuario | Contraseña | Entrar
+

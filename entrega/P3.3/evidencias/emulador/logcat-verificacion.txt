@@ -1,0 +1,3 @@
+SaludApp verificacion: login, listado, detalle y salida.
+--------- beginning of main
+W/RESILIENCIA( 3013): Firma correcta

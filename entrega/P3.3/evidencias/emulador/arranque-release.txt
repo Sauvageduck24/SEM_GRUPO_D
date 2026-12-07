@@ -1,0 +1,3 @@
+Pantalla inicial: Acceso | Usuario | Contraseña | Entrar
+--------- beginning of main
+W/RESILIENCIA( 2527): Firma correcta

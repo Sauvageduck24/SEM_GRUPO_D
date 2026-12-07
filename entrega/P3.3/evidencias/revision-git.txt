@@ -1,0 +1,6 @@
+33bec22f072482cf093b4afe5949a775093b17e0
+Etiqueta: bloque-III
+.gitignore:50:claves.properties	claves.properties
+.gitignore:51:*.jks	claves-grupo.jks
+.gitignore:55:/entrega/P3.3/	entrega/P3.3/P3.3_auditoria.zip
+Historial local: sin rutas de almacenes de firma ni claves.properties.

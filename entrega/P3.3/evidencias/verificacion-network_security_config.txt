@@ -1,0 +1,33 @@
+E: network-security-config (line=2)
+    E: base-config (line=3)
+      A: cleartextTrafficPermitted=false
+        E: trust-anchors (line=4)
+            E: certificates (line=4)
+              A: src="system" (Raw: "system")
+    E: domain-config (line=6)
+      A: cleartextTrafficPermitted=false
+        E: domain (line=7)
+          A: includeSubdomains=false
+            T: 'localhost'
+        E: domain (line=8)
+          A: includeSubdomains=false
+            T: 'ip6-localhost'
+        E: domain (line=9)
+          A: includeSubdomains=false
+            T: '::1'
+    E: domain-config (line=11)
+      A: cleartextTrafficPermitted=false
+        E: domain (line=12)
+          A: includeSubdomains=false
+            T: '127.0.0.1'
+        E: trust-anchors (line=13)
+            E: certificates (line=13)
+              A: src=@0x7f0e0000
+        E: pin-set (line=14)
+          A: expiration="2028-12-31" (Raw: "2028-12-31")
+            E: pin (line=15)
+              A: digest="SHA-256" (Raw: "SHA-256")
+                T: '8FWj/MUwrZGKDwsRtEjsrq8QlhRuhzM4Mun8dNpM/a8='
+            E: pin (line=16)
+              A: digest="SHA-256" (Raw: "SHA-256")
+                T: '1UtGcHL7ZdBwGd9OTU7L4AvKtFVVSpUuw+Bqy03pbhA='

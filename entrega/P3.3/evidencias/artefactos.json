@@ -1,0 +1,15 @@
+{
+  "revision": "33bec22f072482cf093b4afe5949a775093b17e0",
+  "release": {
+    "bytes": 2223267,
+    "dex": 1,
+    "clases": 3424,
+    "sha256": "36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77"
+  },
+  "verificacion": {
+    "bytes": 2224559,
+    "dex": 1,
+    "clases": 3424,
+    "sha256": "06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a"
+  }
+}
