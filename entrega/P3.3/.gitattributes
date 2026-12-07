@@ -1,0 +1,7 @@
+# Conservar intactos los archivos de entrega y las salidas originales de las herramientas.
+* -text
+*.pdf binary
+*.zip binary
+*.apk binary
+*.png binary
+evidencias/** -diff

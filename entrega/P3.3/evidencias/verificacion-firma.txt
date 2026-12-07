@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=JADE Salud Grupo D, O=UMA, C=ES
+V2 Signer: certificate SHA-256 digest: bf0a8ab0e812ec864aeb520adbdfee3d75e7b210817292b5c4574478cc03358d
+V2 Signer: certificate SHA-1 digest: 8286638a0aeae567b02b2197223894a8e6b6443f
+V2 Signer: certificate MD5 digest: 912fa80492297aa1f5f721998ac152bf
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 227209783a871064fe8788a09e4219f6fbbdd5c69718bdf9fac85d3545eec49e
+V2 Signer: public key SHA-1 digest: 126afbfada38eb7961cf7e313da32b057bf2c882
+V2 Signer: public key MD5 digest: 97e83063c5dd6fd99f56d44e181e3924

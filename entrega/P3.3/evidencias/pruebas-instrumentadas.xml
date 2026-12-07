@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-07T15:29:11" hostname="localhost">
+  <testsuite name="es.uma.seguridad.salud.EndurecimientoTest" tests="2" failures="0" errors="0" skipped="0" time="7.232" timestamp="2026-12-07T15:29:11" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="camaraYBackupFueraDelManifiesto" classname="es.uma.seguridad.salud.EndurecimientoTest" time="5.152" />
+    <testcase name="enlaceValidoSinSesionMantieneElAcceso" classname="es.uma.seguridad.salud.EndurecimientoTest" time="2.080" />
+  </testsuite>
+</testsuites>

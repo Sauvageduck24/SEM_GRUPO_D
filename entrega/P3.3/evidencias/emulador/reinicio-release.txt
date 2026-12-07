@@ -1,0 +1,7 @@
+Android 17
+Arranque 60b287b5-b954-4170-8ae8-99bfa4f8ec0a
+Pantalla inicial: Acceso | Usuario | Contraseña | Entrar
+--------- beginning of main
+
+W/RESILIENCIA( 2527): Firma correcta
+

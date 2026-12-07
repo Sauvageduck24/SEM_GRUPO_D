@@ -1,0 +1,7 @@
+E: full-backup-content (line=22)
+    E: exclude (line=23)
+      A: domain="sharedpref" (Raw: "sharedpref")
+      A: path="." (Raw: ".")
+    E: exclude (line=24)
+      A: domain="database" (Raw: "database")
+      A: path="." (Raw: ".")
