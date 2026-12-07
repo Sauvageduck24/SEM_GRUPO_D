@@ -45,3 +45,11 @@ Desktop.ini
 # Ejecuciones locales del laboratorio (SDK, APK, cachés y registros de prueba)
 laboratorio/.local/
 laboratorio/__pycache__/
+
+# Firma de publicacion P3.3
+claves.properties
+*.jks
+*.keystore
+
+# Paquete local P3.3
+/entrega/P3.3/

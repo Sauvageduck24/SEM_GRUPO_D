@@ -49,7 +49,7 @@ No se modifica globalmente la política de backup: también afecta a la sesión 
 
 ## 5. Comprobación y límites de la evidencia
 
-laboratorio/probar-camara.ps1 compila el APK y su APK de pruebas, instala ambos y prepara sólo CAMERA de SaludApp. Ejecuta tres pruebas instrumentadas y repite la prueba de listado después de una revocación real de CAMERA fuera del proceso. Restaura la concesión y los flags user-set/user-fixed originales al terminar. Revocar puede terminar el proceso de la app: por eso se hace entre dos ejecuciones del runner.
+En el commit de P3.1 `102da65`, laboratorio/probar-camara.ps1 compila el APK y su APK de pruebas, instala ambos y prepara sólo CAMERA de SaludApp. Ejecuta tres pruebas instrumentadas y repite la prueba de listado después de una revocación real de CAMERA fuera del proceso. Restaura la concesión y los flags user-set/user-fixed originales al terminar. Revocar puede terminar el proceso de la app: por eso se hace entre dos ejecuciones del runner.
 
 Las pruebas montan PantallaLista en MainActivity con un registro ficticio local; no hacen login, no consultan backend y no verifican la API ni el acceso biométrico. Las interacciones con el diálogo de permisos y los Ajustes son reales. Conceder en Ajustes se simula mediante los privilegios del runner mientras la app está en segundo plano; al regresar se comprueba que la interfaz lee el nuevo permiso. El caso sin cámara se simula en el parámetro del componente, no se afirma haber retirado el hardware del emulador.
 

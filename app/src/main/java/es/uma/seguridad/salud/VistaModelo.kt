@@ -71,12 +71,9 @@ class VistaModelo(
      */
     fun salir() {
         cargaDetalle?.cancel()
+        _estadoLogin.value = EstadoUi.Reposo
+        _estadoLista.value = EstadoUi.Reposo
         _estadoDetalle.value = EstadoUi.Reposo
-        viewModelScope.launch {
-            repositorio.cerrarSesion()
-            _estadoLogin.value = EstadoUi.Reposo
-            _estadoLista.value = EstadoUi.Reposo
-            _estadoDetalle.value = EstadoUi.Reposo
-        }
+        viewModelScope.launch { repositorio.cerrarSesion() }
     }
 }

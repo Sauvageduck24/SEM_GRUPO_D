@@ -55,7 +55,8 @@ object ClienteRed {
         // P3.1 (paso 2c): BASIC solo muestra método, URL, código y tamaño.
         // Ni cabeceras (Authorization) ni cuerpos (contraseña, token, datos).
         val registro = HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BASIC
+            level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC
+            else HttpLoggingInterceptor.Level.NONE
         }
 
         val cliente = OkHttpClient.Builder()

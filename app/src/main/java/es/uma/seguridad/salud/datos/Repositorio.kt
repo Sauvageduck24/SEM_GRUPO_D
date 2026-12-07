@@ -1,6 +1,5 @@
 package es.uma.seguridad.salud.datos
 
-import android.util.Log
 import es.uma.seguridad.salud.modelo.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,7 +50,7 @@ class Repositorio(
                    P3.1 (paso 2a): ya no se imprime el objeto, solo que el
                    acceso ha ido bien. El token desaparece del registro.
                    ---------------------------------------------------------- */
-                Log.d("Repositorio", "Login correcto")
+                Registro.d("Repositorio", "Login correcto")
 
                 sesion.guardarSesion(respuesta.token, respuesta.usuario)
                 EstadoUi.Exito(respuesta)
@@ -78,7 +77,7 @@ class Repositorio(
                  * consultas y direcciones de servidor.
                  */
                 // Solo el tipo del error y de su causa: el mensaje podría llevar datos.
-                Log.w("Repositorio", "Fallo: ${e.javaClass.simpleName}" +
+                Registro.w("Repositorio", "Fallo: ${e.javaClass.simpleName}" +
                     " / causa: ${e.cause?.javaClass?.simpleName}")
                 EstadoUi.Error(MotivoError.Desconocido)
             }
@@ -174,12 +173,10 @@ class Repositorio(
      * cuáles se están llamando de verdad.
      */
     suspend fun cerrarSesion() {
-        withContext(Dispatchers.IO) {
-            val propietario = sesion.obtenerUsuario()
-            if (propietario != null) {
-                dao.borrarDe(propietario)
-            }
-            sesion.cerrarSesion()
+        val propietario = sesion.obtenerUsuario()
+        sesion.cerrarSesion()
+        if (propietario != null) {
+            withContext(Dispatchers.IO) { dao.borrarDe(propietario) }
         }
     }
 
