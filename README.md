@@ -11,7 +11,7 @@ La rama de P3.3 parte del `main` del grupo, que ya incluye P3.2. El [diseño de 
 
 Para compilar se necesita JDK 25 y SDK 37. En Windows, `.\gradlew.bat assembleRelease -Pp33Claves=C:/ruta/grupo.properties`. El fichero de firma queda fuera de la entrega. Tiene los campos `almacen`, `alias`, `clave_almacen` y `clave_alias`. Sin él, la compilación genera un APK sin firmar. La huella esperada queda en `Resiliencia.kt` y corresponde al certificado del APK entregado.
 
-Los ZIP de entrega se guardan en `entrega/P3.3/`. La etiqueta `bloque-III` identifica el código de los APK.
+El paquete de auditoría se guarda en `entrega/P3.3/`, mientras que el del profesor, con el código, se entrega por el Campus y no se publica aquí. La etiqueta `bloque-III` identifica el código de los APK.
 
 La variante `release` confía en las CA del sistema. El paquete de auditoría contiene una variante `verificacion` con los datos ficticios del backend, configurada para `https://127.0.0.1:8443/`. La compilación de verificación usa `-Pp32Verificacion=true`, la CA indicada en `p32LabCa` y los dos pines y la caducidad indicados en `p32LabPinActual`, `p32LabPinReserva` y `p32LabPinCaducidad`.
 

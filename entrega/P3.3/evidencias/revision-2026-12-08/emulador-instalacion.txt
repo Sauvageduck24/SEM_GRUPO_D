@@ -1,0 +1,7 @@
+Entorno: emulador sem_p21_david_api34, Android 14 (API 34), recién arrancado el 08-12-2026 a las 11:38 (uptime 0 min), con bloqueo de pantalla y una huella registrada.
+Backend: el de P3.3_auditoria.zip, arrancado en macOS en https://127.0.0.1:8443 y redirigido con adb reverse tcp:8443 tcp:8443.
+
+adb install -r SaludApp-release.apk       -> Success (paquete es.uma.seguridad.salud)
+adb install -r SaludApp-verificacion.apk  -> Success (paquete es.uma.seguridad.salud.verificacion)
+
+Resultado: instalación comprobada. El arranque y el recorrido de acceso, Confirmar, huella, listado y detalle NO se han podido observar, porque la herramienta de dispositivos de T3 Code dejó de responder ("The device hub could not complete the request") antes de abrir la app y no se usó otra vía para manejar la interfaz.

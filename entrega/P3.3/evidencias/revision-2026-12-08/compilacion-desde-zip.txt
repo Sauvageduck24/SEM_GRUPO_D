@@ -1,0 +1,15 @@
+Variante: publicación (release) sin firmar, compilada desde SaludApp/ del nuevo ZIP del profesor recién descomprimido
+Entorno: macOS 26 arm64, JDK 25 del toolchain de Gradle, Android SDK 37, sin claves.properties ni almacén
+Orden: ./gradlew --no-daemon :app:assembleRelease :app:testDebugUnitTest :app:lintRelease
+Inicio 2026-12-08T10:41:19Z  Fin 2026-12-08T10:42:28Z
+> Task :app:testDebugUnitTest
+> Task :app:minifyReleaseWithR8
+> Task :app:lintRelease
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 1m 8s
+81 actionable tasks: 81 executed
+exit=0
+Salida: app-release-unsigned.apk, 2210979 bytes
+apksigner verify: DOES NOT VERIFY (esperado: sin almacén de claves el APK sale sin firmar)
+Pruebas unitarias: tests="1" skipped="0" failures="0" errors="0"
+Lint release (app/build/reports/lint-results-release.txt): 0 errors, 34 warnings

@@ -4,56 +4,59 @@ Grupo D del Supergrupo 1 · Seguridad en Entornos Móviles · P3.3
 
 ## 1. Aplicación y modelo de amenazas
 
-SaludApp permite iniciar sesión, consultar registros de salud y abrir su detalle. Room mantiene una copia del listado para cuando falla la red. El backend usa datos ficticios.
+SaludApp permite iniciar sesión, consultar registros de salud y abrir su detalle, y guarda en Room una copia del listado para cuando falla la red, siempre con los datos ficticios del backend.
 
-Los activos son la contraseña, el token, el usuario y el historial de salud. Se considera a quien consigue los archivos del móvil, una app que envía Intents, alguien que controla la red y quien analiza o redistribuye el APK. El proceso de la app, Keystore y el backend son límites de confianza. Quedan fuera el control del sistema, el acceso físico al servidor y la ingeniería social. Un dispositivo comprometido puede observar datos mientras se usan.
+Los activos son la contraseña, el token, el usuario y el historial de salud, y como adversarios consideramos a quien consigue los archivos del móvil, a una app que envía Intents, a quien controla la red y a quien analiza o redistribuye el APK. El proceso de la app, Keystore y el backend son los límites de confianza, mientras que dejamos fuera el control total del sistema, el acceso físico al servidor y la ingeniería social, porque un dispositivo comprometido puede observar los datos mientras se usan.
 
 ## 2. Datos en reposo
 
-Token y usuario se guardan juntos en el campo `datos` de `sesion.xml`. AES-GCM usa una clave de 256 bits de Android Keystore y un nonce nuevo por cifrado. BiometricPrompt autoriza cada operación con su CryptoObject. Si cambia la huella o la sesión no se puede recuperar, se pide el acceso de nuevo. Los campos antiguos en claro se eliminan al abrir la app. La contraseña del formulario queda en memoria.
+El token y el usuario se guardan juntos en el campo `datos` de `sesion.xml`, cifrados con AES-GCM, una clave de 256 bits de Android Keystore y un nonce nuevo en cada cifrado, y BiometricPrompt autoriza cada operación con su CryptoObject, así que si cambia la huella o la sesión no se puede recuperar la app vuelve a pedir el acceso. Al abrir la app se eliminan los campos antiguos en claro y la contraseña del formulario solo queda en memoria.
 
-Room conserva el listado por cuenta en SQLite. Cerrar sesión borra las filas de esa cuenta y la sesión local. Pueden quedar restos en SQLite y el servidor conserva el token. `allowBackup=false` deshabilita la copia normal. Las reglas antiguas y las de Android 12+ excluyen preferencias y bases de datos. En las nuevas se aplica también a la transferencia entre dispositivos.
+Room conserva en SQLite el listado de cada cuenta y cerrar sesión borra las filas de esa cuenta y la sesión local, aunque pueden quedar restos en el archivo de SQLite y el servidor sigue aceptando el token. `allowBackup=false` deshabilita la copia normal, y tanto las reglas antiguas como las de Android 12 o superior excluyen preferencias y bases de datos, en las nuevas también para la transferencia entre dispositivos.
 
 ## 3. Datos en tránsito
 
-HTTP queda bloqueado, incluido loopback. Retrofit usa HTTPS y no sigue redirecciones. En publicación solo se admiten CA del sistema. Con backend configurado se exigen dos pines SHA-256 de la clave pública, actual y reserva, para el host exacto. El APK de publicación de esta entrega apunta a `appsalud.invalid`, porque el grupo no dispone de un servidor público configurado. La variante local de verificación usa `127.0.0.1:8443`, la CA docente y los dos pines. La CA de laboratorio queda fuera de publicación.
+HTTP queda bloqueado, incluido loopback, y Retrofit usa HTTPS sin seguir redirecciones, mientras que en publicación solo se admiten las CA del sistema y, cuando se compila con un backend configurado, se exigen para ese host exacto dos pines SHA-256 de clave pública, el actual y uno de reserva.
 
-Para rotar se prueban ambas hojas y se publica la siguiente clave con antelación. El equipo de servidor comunica el cambio como mínimo 60 días antes. Se cambia al alcanzar el umbral acordado de versiones compatibles y se comprueban login, listado y detalle. Ante un fallo se recupera la hoja anterior si su clave sigue segura. Al vencer el pin, Android conserva la validación de la cadena y del host. Se pueden observar IP, tamaños y tiempos aunque el tráfico vaya cifrado.
+El APK de publicación de esta entrega apunta a `appsalud.invalid` porque el grupo no tiene un servidor público, así que para usar la app con datos entregamos también la variante de verificación, que apunta a `https://127.0.0.1:8443/`, confía solo para ese host en la CA del laboratorio y exige el pin de la hoja incluida o el de reserva hasta el 31-12-2028. La CA del laboratorio no está en el APK de publicación.
+
+Para rotar la clave del servidor probamos antes las dos hojas y publicamos la siguiente clave con antelación, de modo que el equipo de servidor avisa del cambio con al menos 60 días y solo se cambia cuando se alcanza el umbral acordado de versiones compatibles, comprobando después acceso, listado y detalle. Si algo falla se vuelve a la hoja anterior mientras su clave siga siendo segura, y cuando vence el pin Android sigue validando la cadena y el nombre del host, aunque con el tráfico cifrado se siguen viendo la IP, los tamaños y los tiempos.
 
 ## 4. Superficie y endurecimiento
 
-MainActivity está exportada para el lanzador y el enlace. Solo acepta `appsegura://detalle/{id}` con un entero positivo y comprueba la sesión antes de abrir el detalle. El servidor decide el acceso al registro. Se retiró CAMERA porque la captura de informes sigue pendiente. USE_FINGERPRINT mantiene la compatibilidad con Android 8. ProfileInstallReceiver queda protegido por DUMP y el proveedor de inicialización es interno.
+MainActivity está exportada para el lanzador y para el enlace `appsegura://detalle/{id}`, que solo se acepta con un entero positivo y después de comprobar que hay sesión, aunque quien decide si el registro se puede leer es el servidor. Hemos retirado CAMERA porque la captura de informes sigue pendiente, USE_FINGERPRINT se mantiene por compatibilidad con Android 8, ProfileInstallReceiver queda protegido por DUMP y el proveedor de inicialización no está exportado.
 
-Se aplica FLAG_SECURE al listado y al detalle porque ambos contienen información de salud. Los registros de red de publicación quedan en NONE. R8 reduce y renombra el código. Las reglas del proyecto conservan firmas genéricas y anotaciones para Retrofit, modelos de la API y el constructor de Room. El mapa se guarda con los resultados internos de compilación.
+FLAG_SECURE se aplica al listado y al detalle porque los dos muestran información de salud, los registros de red de publicación están en NONE y R8 reduce y renombra el código. Las reglas del proyecto conservan firmas genéricas y anotaciones para Retrofit, los modelos de la API y el constructor de Room, y el mapa de R8 se queda en los resultados internos de compilación.
 
-Al arrancar se compara la huella SHA-256 del certificado con la esperada. Una firma distinta queda en logcat y la app sigue funcionando. La medida avisa de un cambio de firmante. Una persona que controle la app también puede modificar esa comprobación.
+Como medida de resiliencia, al arrancar la app compara la huella SHA-256 de su certificado de firma con la del grupo y, si no coincide, escribe “FIRMA DISTINTA DE LA ESPERADA” en logcat con la etiqueta RESILIENCIA y sigue funcionando, porque solo avisa de un cambio de firmante y ese aviso se queda en el propio dispositivo, de modo que los 4,6 s que medimos son lo que tardó instalar y arrancar una compilación debug de SaludApp, firmada con otra clave, hasta ver ese aviso, así que miden lo que cuesta provocarlo y no lo que cuesta eludir la medida en el APK entregado, que no hemos cronometrado. Como la comprobación no bloquea nada, una copia firmada con otra clave ya funciona sin tocarla, y para que tampoco aparezca el aviso habría que modificar o quitar la comprobación del código.
 
-Se generó una clave local de firma para Grupo D. El almacén y sus credenciales se guardaron fuera del proyecto en el equipo de Esteban. Queda acordar con el equipo una copia cifrada accesible al suplente y un gestor de contraseñas compartido. La entrega se identifica con la etiqueta local `bloque-III` de la rama `feature/p33-endurecimiento`. Queda pendiente que otro integrante revise la puesta en marcha.
+Generamos una clave de firma propia del Grupo D, y el almacén y sus credenciales están fuera del repositorio, en el equipo de Esteban, pero todavía no hemos acordado una copia cifrada del almacén accesible a otro integrante ni un gestor de contraseñas compartido para la contraseña, así que mientras no lo hagamos, si Esteban no está, nadie más puede volver a firmar. El estado entregado es el commit `33bec22`, con la etiqueta `bloque-III` publicada en el repositorio del grupo, y los dos APK registran ese mismo commit en sus metadatos de control de versiones.
 
-| Punto | Estado | Justificación |
+La tabla indica en qué APK se comprobó cada punto, porque el de publicación y el de verificación comparten el código pero no la configuración de red.
+
+| Punto | Estado | Justificación o riesgo asumido |
 | --- | --- | --- |
-| Firma de publicación | Verificado | Clave local de Grupo D. |
-| APK sin android:debuggable | Verificado | El atributo no aparece en el manifiesto release. |
-| Sin CA docente en release | Verificado | La política empaquetada solo declara el almacén del sistema. |
-| Componentes exportados | Verificado | MainActivity sirve al lanzador y al enlace. ProfileInstallReceiver exige DUMP. Room y Startup son internos. |
-| Permisos justificados | Verificado | INTERNET para HTTPS. USE_BIOMETRIC y USE_FINGERPRINT para la huella y su compatibilidad desde Android 8. AndroidX Core añade un permiso de firma para receptores internos. |
-| Manifiesto fusionado revisado | Verificado | Revisé el XML del APK y el informe de fusión. |
-| Entradas y formatos anómalos | Probado | Se valida acción, esquema, host y ruta con entero positivo. La prueba de SaludApp cubre caso válido, sin sesión, ausente, texto, negativo y desbordamiento. |
-| Reenvío de Intents externos | No aplica | Se extrae el ID y se crea una navegación interna. No se reenvía el Intent recibido. |
-| PendingIntent explícito e inmutable | No aplica | El código de la app no crea PendingIntent. |
-| Copias de seguridad | Verificado en APK | allowBackup=false. Se excluyen preferencias y bases de datos en reglas antiguas, nube y transferencia. Restauración sin probar. |
-| Registros de publicación | Probado | Acceso, listado y detalle por TLS en verificación. Solo quedó el aviso de firma. |
-| Datos en Recientes | Probado | La captura de SaludApp muestra la miniatura del detalle en negro. |
-| Portapapeles y notificaciones | No aplica | La app no copia datos sensibles ni publica notificaciones. |
-| Dependencias inventariadas | Verificado | Versiones de releaseRuntimeClasspath. El árbol incluye las transitivas. |
-| Reducción y reglas de conservación | Verificado | R8 activo. Conservo atributos Retrofit, modelos de la API y constructor de Room. |
-| Resiliencia y límite | Probado | La firma distinta produce un aviso. El proceso sigue. Instalar y arrancar debug de SaludApp tardó 4,6 s. La modificación del APK final no se cronometró. |
-
+| Firma con la clave del grupo | Verificado en los dos APK | apksigner verifica el esquema v2 con el certificado CN=JADE Salud Grupo D, SHA-256 `bf0a8ab0…cc03358d`. |
+| Sin android:debuggable | Verificado en los dos APK | El atributo no aparece en el manifiesto extraído de cada APK. |
+| Sin anclas de laboratorio en publicación | Verificado en publicación | Su política solo declara las CA del sistema. La de verificación incluye a propósito la CA del laboratorio para 127.0.0.1. |
+| Componentes exportados | Verificado en los dos APK | MainActivity para el lanzador y el enlace y ProfileInstallReceiver con DUMP. El servicio de Room y el proveedor de Startup no están exportados. |
+| Permisos justificados | Verificado en los dos APK | INTERNET para HTTPS, USE_BIOMETRIC y USE_FINGERPRINT para la huella desde Android 8 y el permiso de firma que añade AndroidX Core a sus receptores internos. |
+| Manifiesto fusionado revisado | Revisado | Hemos revisado el manifiesto de cada APK y el informe de fusión de publicación. |
+| Intents y enlaces con datos anómalos | Probado en verificación | Con adb probamos el enlace válido con sesión, sin sesión y tras cerrarla, un id inexistente, texto, negativo y desbordamiento, y los tres últimos se descartan. La prueba instrumentada de debug cubre el enlace válido sin sesión. |
+| Reenvío de Intents | No aplica | Se extrae el id y se navega dentro de la app sin reenviar el Intent recibido. |
+| PendingIntent inmutable y explícito | No aplica | El código de la app no crea PendingIntent. |
+| Copias de seguridad | Verificado en los dos APK | allowBackup=false y reglas antiguas y nuevas que excluyen preferencias y bases de datos. No hemos probado una restauración. |
+| Registros sin datos sensibles | Probado en verificación | El recorrido de acceso, listado y detalle se hizo con verificación y su extracto de logcat solo tiene el aviso de firma. En publicación solo se observó el arranque sin sesión, porque no hay servidor. |
+| Pantallas sensibles en recientes | Probado | La miniatura de AppSalud en recientes sale en negro. La captura no indica la variante. |
+| Portapapeles y notificaciones | No aplica | La app no copia datos ni publica notificaciones. |
+| Dependencias fijas e inventariadas | Verificado | Inventario de releaseRuntimeClasspath con las transitivas. El catálogo de versiones no usa rangos dinámicos. |
+| Reducción y reglas de conservación | Verificado en los dos APK | R8 activo, un DEX de 3.424 clases en cada APK. Cada regla conservada tiene su motivo en el apartado anterior. |
+| Resiliencia con límite y tiempo | Probado con debug | Solo avisa en logcat y la app sigue. Los 4,6 s son instalar y arrancar debug firmada con otra clave hasta ver el aviso. Eludirla en el APK final no se cronometró. |
 
 ## 5. Riesgos asumidos
 
-- La caché SQLite se mantiene legible para el listado sin red. Los datos se pueden leer dentro de un proceso comprometido.
-- La huella protege la sesión persistida. Volver de segundo plano con el proceso vivo puede conservar la sesión abierta.
-- El backend docente tiene autorización incompleta por registro. El testigo sigue siendo predecible y el cierre local no lo revoca.
-- R8 deja visibles rutas, dominios y otros textos. FLAG_SECURE limita la imagen que expone Android y quedan una foto externa o un servicio de accesibilidad.
-- La app no copia datos al portapapeles ni publica notificaciones con información de salud. El teclado sigue siendo parte del entorno del usuario.
+- La caché SQLite se mantiene legible para el listado sin red, así que sus datos se pueden leer desde un proceso comprometido.
+- La huella protege la sesión guardada, pero al volver de segundo plano con el proceso vivo la sesión puede seguir abierta.
+- El backend docente tiene una autorización incompleta por registro, el token es predecible y el cierre de sesión local no lo revoca.
+- R8 deja a la vista rutas, dominios y otros textos, y FLAG_SECURE limita la imagen que expone Android pero no una foto de la pantalla ni un servicio de accesibilidad.
+- La app no copia datos al portapapeles ni publica notificaciones con información de salud, aunque el teclado sigue siendo parte del entorno del usuario.
