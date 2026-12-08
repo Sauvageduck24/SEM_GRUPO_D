@@ -1,0 +1,14 @@
+Registro de verificación del paquete del profesor (solo en el repositorio; excluido del propio ZIP)
+
+Paquete final comprobado (08-12-2026, integrando comprobaciones en Android 14/macOS y Android 17/Linux):
+- P3.3_profesor.zip SHA-256: 3eb58ab3f44719c3f1999e15a4c0afd599bf4fb6d985c940153d82f4f599d5e9 (5193886 bytes)
+- Raíz del ZIP: LEEME.txt Memoria_Bloque_3.pdf P3.3_auditoria.zip SaludApp evidencias
+- SaludApp/: exportado con git archive bloque-III (33bec22); gradlew en LF ejecutable (0755); gradlew.bat en CRLF; 0 .jks, 0 claves*.properties, 0 .DS_Store, 0 __MACOSX.
+- P3.3_auditoria.zip (copia preparada) SHA-256: 6d9c100b138889f92b3597b6555add60c236229f7c0201e3f360c54c06502f7f (idéntico a entrega/P3.3/P3.3_auditoria.zip)
+- Memoria_Bloque_3.pdf SHA-256: bd3b321308d09ac1833872bc2287df0be7fcf70d857cf75fbef6220b0239da0b (4 páginas, 0 enlaces temporales)
+- SaludApp-release.apk SHA-256: 36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77
+- SaludApp-verificacion.apk SHA-256: 06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a
+
+Histórico de revisiones previas del 08-12-2026 (SaludApp/ idéntico byte a byte):
+- Revisión inicial macOS: P3.3_profesor.zip 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7 / P3.3_auditoria.zip 1e07dec3eb5a249e0ac02b76237b2e46ee5745b4ed0771c050de418acc43704f.
+- Revisión macOS con recorrido Android 14: P3.3_profesor.zip de8415ff495e5845991e9025408a0159490caab878b0e63875c21d8a700acf31.

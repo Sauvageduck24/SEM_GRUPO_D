@@ -1,0 +1,4 @@
+ZIP del profesor anterior (SHA-256 74507102f11626c71d01c4686d722ed8b16700254197b7e7eb93b49b07a78aaf), descomprimido con unzip en macOS 26, 08-12-2026
+file SaludApp/gradlew: POSIX shell script text executable, Unicode text, UTF-8 text, with CRLF line terminators
+$ ./gradlew --version
+(eval):3: ./gradlew: bad interpreter: /bin/sh^M: no such file or directory

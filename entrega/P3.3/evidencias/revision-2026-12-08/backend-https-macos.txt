@@ -1,0 +1,9 @@
+Backend del paquete de auditoría (SHA-256 servidor.py 58065df7…, backend_salud.py cc8fd3f8…) en macOS, Python 3.15.2, 8-12-2026
+TLS validado con backend/ca.pem (curl --cacert), sin -k
+GET /api/salud: {"estado": "ok", "servicio": "backend de prácticas"}
+ana POST /api/login: {"token": "<omitido>", "usuario": "ana", "nombre": "Ana Ruiz", "rol": "usuario"}
+ana GET /api/elementos: {"elementos": [{"id": 1, "titulo": "Antecedente de prueba", "contenido": "Registro ficticio para el laboratorio, sin datos clínicos reales.", "fecha": "2026-11-01"}, {"id": 2, "titulo": "Consulta de prueba", "contenido": "Cita ficticia introducida manualmente.", "fecha": "2026-11-02"}]}
+luis POST /api/login: {"token": "<omitido>", "usuario": "luis", "nombre": "Luis Moreno", "rol": "usuario"}
+luis GET /api/elementos: {"elementos": [{"id": 3, "titulo": "Informe de prueba", "contenido": "Documento ficticio de otra cuenta.", "fecha": "2026-11-03"}]}
+ana GET /api/elementos/2: {"id": 2, "titulo": "Consulta de prueba", "contenido": "Cita ficticia introducida manualmente.", "fecha": "2026-11-02"}
+Sin CA (curl por defecto): 000 SSL certificate problem: self signed certificate in certificate chain

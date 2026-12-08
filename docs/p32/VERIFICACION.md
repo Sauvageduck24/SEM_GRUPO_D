@@ -59,4 +59,4 @@ aapt2 dump xmltree --file res/8G.xml $apk
 
 La política de publicación debe contener el bloqueo de tráfico en claro, las CA del sistema y el conjunto de pines para el host exacto. El manifiesto debe apuntar a esa política y la tabla de recursos debe carecer de la CA de laboratorio. La política de la APK debe carecer de `debug-overrides` y de referencias al almacén de CA del usuario.
 
-La [decisión y el procedimiento de rotación](../DISENO_SEGURIDAD.md#3-datos-en-tránsito--p32) se documentan en el apartado 3. Los ensayos de red usan el backend ficticio y no acreditan el despliegue de un servidor de producción.
+La [decisión y el procedimiento de rotación](../DISENO_SEGURIDAD.md#3-datos-en-tránsito) se documentan en el apartado 3. Los ensayos de red usan el backend ficticio y no acreditan el despliegue de un servidor de producción.

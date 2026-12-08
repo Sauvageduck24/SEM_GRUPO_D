@@ -1,0 +1,16 @@
+== SaludApp-release.apk
+SHA-256 36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Signer #1 certificate DN: CN=JADE Salud Grupo D, O=UMA, C=ES
+Signer #1 certificate SHA-256 digest: bf0a8ab0e812ec864aeb520adbdfee3d75e7b210817292b5c4574478cc03358d
+package: name='es.uma.seguridad.salud'
+version-control-info: revision:"33bec22f072482cf093b4afe5949a775093b17e0"
+== SaludApp-verificacion.apk
+SHA-256 06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Signer #1 certificate DN: CN=JADE Salud Grupo D, O=UMA, C=ES
+Signer #1 certificate SHA-256 digest: bf0a8ab0e812ec864aeb520adbdfee3d75e7b210817292b5c4574478cc03358d
+package: name='es.uma.seguridad.salud.verificacion'
+version-control-info: revision:"33bec22f072482cf093b4afe5949a775093b17e0"
