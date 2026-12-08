@@ -1,12 +1,12 @@
-Variante: publicación (release) sin firmar, compilada desde SaludApp/ de P3.3_profesor.zip (SHA-256 3b17ce5b13feb71bbd6eaf3151e3ceb92826298c397b948f0a046cb5152adf0f) recién descomprimido
+Variante: publicación (release) sin firmar, compilada desde SaludApp/ de P3.3_profesor.zip (SHA-256 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7) recién descomprimido
 Entorno: macOS 26 arm64, JDK 25 del toolchain de Gradle, Android SDK 37, sin claves.properties ni almacén
 Orden: ./gradlew --no-daemon :app:assembleRelease :app:testDebugUnitTest :app:lintRelease
-Inicio 2026-12-08T10:55:19Z  Fin 2026-12-08T10:56:38Z
+Inicio 2026-12-08T10:58:41Z  Fin 2026-12-08T10:59:31Z
 > Task :app:testDebugUnitTest
-> Task :app:minifyReleaseWithR8
 > Task :app:lintRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:assembleRelease
-BUILD SUCCESSFUL in 1m 18s
+BUILD SUCCESSFUL in 49s
 81 actionable tasks: 81 executed
 exit=0
 Salida: app-release-unsigned.apk, 2210979 bytes, sin firmar porque el almacén no va en el ZIP
