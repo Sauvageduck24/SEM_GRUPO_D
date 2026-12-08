@@ -28,7 +28,7 @@ MainActivity está exportada para el lanzador y para el enlace `appsegura://deta
 
 FLAG_SECURE se aplica al listado y al detalle porque los dos muestran información de salud, los registros de red de publicación están en NONE y R8 reduce y renombra el código. Las reglas del proyecto conservan firmas genéricas y anotaciones para Retrofit, los modelos de la API y el constructor de Room, y el mapa de R8 se queda en los resultados internos de compilación.
 
-Como medida de resiliencia, al arrancar la app compara la huella SHA-256 de su certificado de firma con la del grupo y, si no coincide, escribe “FIRMA DISTINTA DE LA ESPERADA” en logcat con la etiqueta RESILIENCIA y sigue funcionando, porque solo avisa de un cambio de firmante y ese aviso se queda en el propio dispositivo, de modo que los 4,6 s que medimos son lo que tardó instalar y arrancar una compilación debug de SaludApp, firmada con otra clave, hasta ver ese aviso, así que miden lo que cuesta provocarlo y no lo que cuesta eludir la medida en el APK entregado, que no hemos cronometrado. Como la comprobación no bloquea nada, una copia firmada con otra clave ya funciona sin tocarla, y para que tampoco aparezca el aviso habría que modificar o quitar la comprobación del código.
+Como medida de resiliencia, al arrancar la app compara la huella SHA-256 de su certificado de firma con la del grupo y, si no coincide, escribe “FIRMA DISTINTA DE LA ESPERADA” en logcat con la etiqueta RESILIENCIA y sigue funcionando, porque solo avisa de un cambio de firmante y ese aviso se queda en el propio dispositivo. Medimos 4,6 s para instalar y arrancar una compilación debug de SaludApp firmada con otra clave, en cuyo logcat apareció el aviso, así que ese tiempo es lo que cuesta poner en marcha una copia con otro firmante y no lo que cuesta eludir la medida en el APK entregado, que no hemos cronometrado, y como la comprobación no bloquea nada, una copia firmada con otra clave ya funciona sin tocarla, y para que tampoco aparezca el aviso habría que modificar o quitar la comprobación del código.
 
 Generamos una clave de firma propia del Grupo D, y el almacén y sus credenciales están fuera del repositorio, en el equipo de Esteban, pero todavía no hemos acordado una copia cifrada del almacén accesible a otro integrante ni un gestor de contraseñas compartido para la contraseña, así que mientras no lo hagamos, si Esteban no está, nadie más puede volver a firmar. El estado entregado es el commit `33bec22`, con la etiqueta `bloque-III` publicada en el repositorio del grupo, y los dos APK registran ese mismo commit en sus metadatos de control de versiones.
 
@@ -46,12 +46,12 @@ La tabla indica en qué APK se comprobó cada punto, porque el de publicación y
 | Reenvío de Intents | No aplica | Se extrae el id y se navega dentro de la app sin reenviar el Intent recibido. |
 | PendingIntent inmutable y explícito | No aplica | El código de la app no crea PendingIntent. |
 | Copias de seguridad | Verificado en los dos APK | allowBackup=false y reglas antiguas y nuevas que excluyen preferencias y bases de datos. No hemos probado una restauración. |
-| Registros sin datos sensibles | Probado en verificación | El recorrido de acceso, listado y detalle se hizo con verificación y su extracto de logcat solo tiene el aviso de firma. En publicación solo se observó el arranque sin sesión, porque no hay servidor. |
+| Registros sin datos sensibles | Probado en verificación | El recorrido de acceso, listado y detalle se hizo con verificación y el extracto de logcat guardado solo contiene la línea RESILIENCIA “Firma correcta”. En publicación solo se observó el arranque sin sesión, porque no hay servidor. |
 | Pantallas sensibles en recientes | Probado | La miniatura de AppSalud en recientes sale en negro. La captura no indica la variante. |
 | Portapapeles y notificaciones | No aplica | La app no copia datos ni publica notificaciones. |
 | Dependencias fijas e inventariadas | Verificado | Inventario de releaseRuntimeClasspath con las transitivas. El catálogo de versiones no usa rangos dinámicos. |
 | Reducción y reglas de conservación | Verificado en los dos APK | R8 activo, un DEX de 3.424 clases en cada APK. Cada regla conservada tiene su motivo en el apartado anterior. |
-| Resiliencia con límite y tiempo | Probado con debug | Solo avisa en logcat y la app sigue. Los 4,6 s son instalar y arrancar debug firmada con otra clave hasta ver el aviso. Eludirla en el APK final no se cronometró. |
+| Resiliencia con límite y tiempo | Probado con debug | Solo avisa en logcat y la app sigue. Instalar y arrancar debug firmada con otra clave tardó 4,6 s y su logcat mostró “FIRMA DISTINTA DE LA ESPERADA”. Eludirla en el APK final no se cronometró. |
 
 ## 5. Riesgos asumidos
 

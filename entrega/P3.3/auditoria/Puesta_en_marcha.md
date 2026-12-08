@@ -21,7 +21,7 @@ export PUERTO=8443 CERT=backend/cert.pem CLAVE=backend/clave.pem
 python3 backend/backend_salud.py backend/servidor.py
 ```
 
-3. En otro terminal, ejecuta `adb reverse tcp:8443 tcp:8443` y `adb install -r SaludApp-verificacion.apk`, y abre AppSalud.
+3. En otro terminal, ejecuta `adb reverse tcp:8443 tcp:8443`, `adb install -r SaludApp-verificacion.apk` y `adb shell am start -n es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity`, porque los dos APK aparecen en el lanzador como AppSalud.
 4. Entra con `ana` y `Practica2024` y pulsa Entrar. En la pantalla “Proteger tu sesión” pulsa Confirmar y, cuando salga el diálogo de huella, toca el sensor o ejecuta `adb emu finger touch 1` en el emulador. En “Mis registros de salud” pulsa Recargar y abre “Consulta de prueba”, y si quieres probar la otra cuenta, `luis` usa la misma contraseña y ve “Informe de prueba”.
 
 La variante de verificación espera `https://127.0.0.1:8443/` y ancla la clave pública de `backend/cert.pem`, emitido por `backend/ca.pem` con 127.0.0.1 en el SAN y válido hasta el 26-02-2029. Un certificado nuevo solo pasaría el anclaje si conserva la clave de `backend/clave.pem` y lo firma la CA del laboratorio, cuya clave privada no va en el paquete, así que hay que usar la hoja incluida. La clave TLS es de laboratorio y solo sirve para estos datos ficticios.
@@ -36,4 +36,4 @@ SHA-256 de SaludApp-verificacion.apk
 
 Para terminar, detén Python con Ctrl+C y ejecuta `adb reverse --remove tcp:8443`.
 
-La guía la escribió Esteban y la siguió en Windows con un emulador al preparar la entrega. El 08-12-2026 David López arrancó en macOS el backend de este paquete y comprobó por HTTPS, validando con `backend/ca.pem`, el acceso y el listado de `ana` y `luis`, aunque el recorrido dentro de la app siguiendo esta guía lo tiene todavía pendiente.
+Al preparar la entrega se recorrió con el APK de verificación en un emulador el acceso, el listado, el detalle y la salida. El 08-12-2026 David López arrancó en macOS el backend de este paquete y comprobó por HTTPS, validando con `backend/ca.pem`, el acceso y el listado de `ana` y `luis` y el detalle 2 de `ana`, aunque queda pendiente que alguien que no ha escrito la guía la siga entera dentro de la app.
