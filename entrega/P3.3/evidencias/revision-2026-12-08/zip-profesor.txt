@@ -1,17 +1,14 @@
-P3.3_profesor.zip SHA-256 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7, 4539763 bytes, 196 entradas
-Descomprimido con unzip en macOS 26 el 08-12-2026
-Raíz: LEEME.txt P3.3_auditoria.zip SaludApp evidencias 
-Entradas __MACOSX, .DS_Store, .jks, claves*.properties o local.properties: 0
-SaludApp/gradlew: -rwxr-xr-x, POSIX shell script text executable, Unicode text, UTF-8 text, retornos de carro: 0
-SaludApp/gradlew.bat: DOS batch file text, ASCII text, with CRLF line terminators
-SaludApp/ frente a git archive de bloque-III (33bec22): 0 diferencias aparte de gradlew.bat; gradlew.bat solo cambia en CRLF: sí
-APK dentro de SaludApp/: 0
-P3.3_auditoria.zip anidado SHA-256 1e07dec3eb5a249e0ac02b76237b2e46ee5745b4ed0771c050de418acc43704f, igual al de entrega/P3.3 del repositorio: sí
-Contenido del anidado: Diseno_de_seguridad.pdf Puesta_en_marcha.pdf SaludApp-release.apk SaludApp-verificacion.apk backend/backend_salud.py backend/ca.pem backend/cert.pem backend/clave.pem backend/servidor.py 
-36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77  SaludApp-release.apk
-06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a  SaludApp-verificacion.apk
-Diseno_de_seguridad.pdf igual al del repositorio
-Puesta_en_marcha.pdf igual al del repositorio
-backend/ igual byte a byte al del paquete probado por HTTPS
-evidencias/ igual a entrega/P3.3/evidencias del repositorio salvo zip-profesor.txt: 0 diferencias
-Este archivo y la versión de compilacion-desde-zip.txt que cita este SHA-256 solo están en el repositorio, porque no pueden ir dentro del ZIP cuyo resumen recogen. La copia de compilacion-desde-zip.txt que va dentro del ZIP corresponde a una compilación anterior del mismo SaludApp/, idéntico byte a byte.
+Registro de verificación del paquete del profesor (solo en el repositorio; excluido del propio ZIP)
+
+Paquete final comprobado (08-12-2026):
+- P3.3_profesor.zip SHA-256: 163850bb0ab006e93dbb5a4e46ad305e0ee3fb15b0c1f394144aaa7655e72c22 (4848968 bytes)
+- Raíz del ZIP: LEEME.txt Memoria_Bloque_3.pdf P3.3_auditoria.zip SaludApp evidencias
+- SaludApp/: exportado con git archive bloque-III (33bec22); gradlew en LF ejecutable (0755); gradlew.bat en CRLF; 0 .jks, 0 claves*.properties, 0 .DS_Store, 0 __MACOSX.
+- P3.3_auditoria.zip (copia preparada) SHA-256: f30f12bdf85b31b40fe4e759a022c381080b7daabdd8a459f0054ccab5da2b18 (idéntico a entrega/P3.3/P3.3_auditoria.zip)
+- Memoria_Bloque_3.pdf SHA-256: af5972d0a6ce7f90779ba9db69bfb4e756f97f535beb01894347675a0721451b (4 páginas, 0 enlaces temporales)
+- SaludApp-release.apk SHA-256: 36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77
+- SaludApp-verificacion.apk SHA-256: 06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a
+
+Histórico de la revisión inicial del 08-12-2026 (anterior a Memoria_Bloque_3.pdf y al recorrido API 37):
+- P3.3_profesor.zip anterior SHA-256: 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7 (compilado desde cero en macOS: ver compilacion-desde-zip.txt; SaludApp/ es idéntico byte a byte).
+- P3.3_auditoria.zip anterior SHA-256: 1e07dec3eb5a249e0ac02b76237b2e46ee5745b4ed0771c050de418acc43704f.

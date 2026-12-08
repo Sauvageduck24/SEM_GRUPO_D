@@ -1,0 +1,109 @@
+--------- beginning of main
+I/libprocessgroup( 3155): Created cgroup /sys/fs/cgroup/apps/uid_10249
+I/libprocessgroup( 3155): Created cgroup /sys/fs/cgroup/apps/uid_10249/pid_3155
+I/Zygote  ( 3155): Process 3155 created for es.uma.seguridad.salud.verificacion
+I/ud.verificacion( 3155): Using generational CollectorTypeCMC GC.
+W/ud.verificacion( 3155): Unexpected CPU variant for x86: x86_64.
+W/ud.verificacion( 3155): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+D/nativeloader( 3155): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+D/CompatChangeReporter( 3155): Compat change id reported: 333566037; UID 10249; state: ENABLED
+D/ApplicationLoaders( 3155): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+D/ApplicationLoaders( 3155): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+D/nativeloader( 3155): Configuring clns-9 for other apk /data/app/~~2VvIWgp_5-0_L145cOfpzA==/es.uma.seguridad.salud.verificacion-6uSU53eznkxv1XyVUjRtxQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~2VvIWgp_5-0_L145cOfpzA==/es.uma.seguridad.salud.verificacion-6uSU53eznkxv1XyVUjRtxQ==/lib/x86_64:/data/app/~~2VvIWgp_5-0_L145cOfpzA==/es.uma.seguridad.salud.verificacion-6uSU53eznkxv1XyVUjRtxQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.uma.seguridad.salud.verificacion
+V/GraphicsEnvironment( 3155): Currently set values for:
+V/GraphicsEnvironment( 3155):   angle_gl_driver_selection_pkgs=[]
+V/GraphicsEnvironment( 3155):   angle_gl_driver_selection_values=[]
+V/GraphicsEnvironment( 3155): es.uma.seguridad.salud.verificacion is not listed in per-application setting
+V/GraphicsEnvironment( 3155): No special selections for ANGLE, returning default driver choice
+V/GraphicsEnvironment( 3155): Neither updatable production driver nor prerelease driver is supported.
+D/CompatChangeReporter( 3155): Compat change id reported: 407952621; UID 10249; state: ENABLED
+D/CompatChangeReporter( 3155): Compat change id reported: 419020719; UID 10249; state: ENABLED
+D/CompatChangeReporter( 3155): Compat change id reported: 458413887; UID 10249; state: ENABLED
+--------- beginning of system
+I/DisplayManager( 3155): Choreographer implicitly registered for the refresh rate.
+D/DesktopExperienceFlags( 3155): Toggle override initialized to: false
+W/RESILIENCIA( 3155): Firma correcta
+I/GFXSTREAM( 3155): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+I/GFXSTREAM( 3155): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+W/libc    ( 3155): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+W/HWUI    ( 3155): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+D/CompatChangeReporter( 3155): Compat change id reported: 418924588; UID 10249; state: ENABLED
+W/HWUI    ( 3155): Unknown dataspace 0
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+W/libc    ( 3155): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+I/HWUI    ( 3155): Using FreeType backend (prop=Auto)
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): q81@ca3d2de
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+D/VRI[MainActivity]( 3155): WindowInsets changed: 1080x2400 statusBars:[0,136,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,168,0,84] 
+I/Surface ( 3155): Creating surface for consumer unnamed-3155-0 with slotExpansion=1 for 64 slots
+I/Surface ( 3155): Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+I/Choreographer( 3155): Skipped 48 frames!  The application may be doing too much work on its main thread.
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:2b630394: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false userId 0 displayId 0
+D/InsetsController( 3155): Setting requestedVisibleTypes to 511 (was 503)
+I/AssistStructure( 3155): Flattened final assist data: 700 bytes, containing 1 windows, 4 views
+I/HWUI    ( 3155): Davey! duration=883ms; Flags=1, FrameTimelineVsyncId=7029, IntendedVsync=47786763976, Vsync=47786763976, InputEventId=0, HandleInputStart=47792718360, AnimationStart=47792722626, PerformTraversalsStart=47792723256, DrawStart=48227052337, FrameDeadline=47803430642, FrameStartTime=47792712303, FrameInterval=16666665, WorkloadTarget=16666666, AnimationTime=47786763976, SyncQueued=48231945921, SyncStart=48232190968, IssueDrawCommandsStart=48232251236, SwapBuffers=48466399321, FrameCompleted=48670225443, DequeueBufferDuration=3563, QueueBufferDuration=186157, GpuCompleted=48670225443, SwapBuffersCompleted=48654717344, DisplayPresentTime=0, CommandSubmissionCompleted=48466399321, 
+I/HWUI    ( 3155): Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=7081, IntendedVsync=47853430640, Vsync=48653430608, InputEventId=0, HandleInputStart=48663954344, AnimationStart=48663956406, PerformTraversalsStart=48668374352, DrawStart=48668402565, FrameDeadline=48703430552, FrameStartTime=48663509255, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=48653430608, SyncQueued=48670443170, SyncStart=48670534215, IssueDrawCommandsStart=48670563794, SwapBuffers=48670974345, FrameCompleted=48703584368, DequeueBufferDuration=3490, QueueBufferDuration=144118, GpuCompleted=48703584368, SwapBuffersCompleted=48695322233, DisplayPresentTime=0, CommandSubmissionCompleted=48670974345, 
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:f4687d2c: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/RemoteInputConnectionImpl( 3155): requestCursorUpdates on inactive InputConnection
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@46bb6ec
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+D/VRI[MainActivity]( 3155): WindowInsets changed: ime:[0,0,0,883] 
+W/RemoteInputConnectionImpl( 3155): requestCursorUpdates on inactive InputConnection
+W/InteractionJankMonitor( 3155): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=es.uma.seguridad.salud.verificacion
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@46bb6ec
+D/Autofill Status( 3155): Autofill popup isn't shown because autofill is not available.
+D/Autofill Status( 3155): 
+D/Autofill Status( 3155): Did you set up autofill?
+D/Autofill Status( 3155): 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+D/Autofill Status( 3155): 2. Pick a service
+D/Autofill Status( 3155): 
+D/Autofill Status( 3155): Did you add an account?
+D/Autofill Status( 3155): 1. Go to Settings > System > Languages&input > Advanced
+D/Autofill Status( 3155): 2. Click on the settings icon next to the Autofill Service
+D/Autofill Status( 3155): 3. Add your account
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:8bb818c0: onShown
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:f120c8e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false userId 0 displayId 0
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:f120c8e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:2c5951e5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:2c5951e5: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/ProfileInstaller( 3155): Installing profile for es.uma.seguridad.salud.verificacion
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:33fd881d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false userId 0 displayId 0
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:33fd881d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+I/AssistStructure( 3155): Flattened final assist data: 700 bytes, containing 1 windows, 4 views
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:4dcfcae3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 3155): show(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:4dcfcae3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/Autofill Status( 3155): Autofill popup isn't shown because autofill is not available.
+D/Autofill Status( 3155): 
+D/Autofill Status( 3155): Did you set up autofill?
+D/Autofill Status( 3155): 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+D/Autofill Status( 3155): 2. Pick a service
+D/Autofill Status( 3155): 
+D/Autofill Status( 3155): Did you add an account?
+D/Autofill Status( 3155): 1. Go to Settings > System > Languages&input > Advanced
+D/Autofill Status( 3155): 2. Click on the settings icon next to the Autofill Service
+D/Autofill Status( 3155): 3. Add your account
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:feaad6ad: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true userId 0 displayId 0
+D/InsetsController( 3155): hide(ime())
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+D/InsetsController( 3155): Setting requestedVisibleTypes to 503 (was 511)
+D/VRI[MainActivity]( 3155): WindowInsets changed: ime:null 
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:8a1e7b00: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/InsetsController( 3155): hide(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:5139a5b9: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_BY_INSETS_API fromUser false userId 0 displayId 0
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:5139a5b9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): q81@ca3d2de
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): q81@ca3d2de
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
+D/InsetsController( 3155): hide(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:7ae97b32: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): q81@ca3d2de
+D/InsetsController( 3155): hide(ime())
+I/ImeTracker( 3155): es.uma.seguridad.salud.verificacion:859d99d0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher( 3155): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ac51701
