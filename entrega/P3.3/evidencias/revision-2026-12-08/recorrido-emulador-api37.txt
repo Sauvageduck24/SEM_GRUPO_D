@@ -1,0 +1,23 @@
+Comprobación independiente de Puesta_en_marcha.md (08-12-2026, por Ángel Gallego Güeto)
+Entorno: emulador AVD SEM_P23 recién arrancado (Android 17, API 37, uptime 0 min), con bloqueo de pantalla y huella registrada, ejecutado en Linux (hp-servidor) siguiendo Puesta_en_marcha.md sobre P3.3_auditoria.zip.
+
+1. Backend HTTPS del paquete (backend/backend_salud.py + backend/servidor.py con backend/cert.pem y backend/clave.pem en puerto 8443):
+   curl --cacert backend/ca.pem https://127.0.0.1:8443/api/salud -> {"estado": "ok", "servicio": "backend de prácticas"}
+2. Instalación limpia y redirección:
+   adb reverse tcp:8443 tcp:8443
+   adb install -r SaludApp-verificacion.apk -> Success
+   adb install -r SaludApp-release.apk -> Success
+3. Recorrido completo en SaludApp-verificacion.apk (es.uma.seguridad.salud.verificacion, PID 3155):
+   - Arranque: pantalla Acceso (Usuario, Contraseña, Entrar).
+   - Login ana / Practica2024 -> Proteger tu sesión -> Confirmar + adb emu finger touch 1 -> Mis registros de salud.
+   - Recargar -> muestra "Antecedente de prueba" y "Consulta de prueba".
+   - Abrir "Consulta de prueba" -> detalle "Registro de salud 2" ("Cita ficticia introducida manualmente.", "2026-11-02").
+   - Vista de recientes: miniatura de AppSalud completamente en negro por FLAG_SECURE (evidencia: recientes-verificacion-api37.png).
+   - Volver -> Salir -> regresa a pantalla Acceso.
+   - Logcat completo del proceso (logcat-verificacion-completo.txt, 109 líneas):
+     * Línea propia observada: W/RESILIENCIA( 3155): Firma correcta
+     * Búsqueda insensible a mayúsculas: 0 coincidencias para Practica2024, Bearer, Authorization, Antecedente, Consulta de prueba, Cita ficticia, token, okhttp, Repositorio y Registro.
+4. Comprobación de SaludApp-release.apk (es.uma.seguridad.salud, PID 4072):
+   - Arranque limpio hasta pantalla Acceso (Usuario, Contraseña, Entrar).
+   - Logcat RESILIENCIA: W RESILIENCIA: Firma correcta.
+5. Cierre limpio: backend detenido y adb reverse --remove tcp:8443.

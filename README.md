@@ -7,7 +7,7 @@ Somos JADE Salud, el Grupo D del Supergrupo 1. El equipo está formado por Ánge
 
 ## P3.3 · Endurecimiento
 
-La rama de P3.3 parte del `main` del grupo, que ya incluye P3.2. El [diseño de seguridad](docs/DISENO_SEGURIDAD.md) incluye la lista de verificación y los riesgos que quedan.
+La rama de P3.3 parte del `main` del grupo, que ya incluye P3.2. El [diseño de seguridad](docs/DISENO_SEGURIDAD.md) recoge los cinco apartados, la lista de verificación y los riesgos asumidos, y la [memoria del Bloque 3](docs/MEMORIA_BLOQUE_3.md) reúne el trabajo grupal consolidado de P3.1, P3.2 y P3.3.
 
 Para compilar se necesita JDK 25 y SDK 37. En Windows, `.\gradlew.bat assembleRelease -Pp33Claves=C:/ruta/grupo.properties`. El fichero de firma queda fuera de la entrega. Tiene los campos `almacen`, `alias`, `clave_almacen` y `clave_alias`. Sin él, la compilación genera un APK sin firmar. La huella esperada queda en `Resiliencia.kt` y corresponde al certificado del APK entregado.
 
@@ -17,7 +17,7 @@ La variante `release` confía en las CA del sistema. El paquete de auditoría co
 
 ## Estado del proyecto · P3.2
 
-La app permite iniciar sesión, cargar el listado de registros de salud, ver el listado en caché si falla la red y abrir el detalle desde la lista o con `appsegura://detalle/{id}`. Solicita el permiso de cámara desde el listado. La captura y el almacenamiento de fotos de informes están pendientes. `FLAG_SECURE` protege el contenido de la ventana frente a capturas y miniaturas del sistema.
+La app permite iniciar sesión, cargar el listado de registros de salud, ver el listado en caché si falla la red y abrir el detalle desde la lista o con `appsegura://detalle/{id}`. En P3.2 solicitaba el permiso de cámara desde el listado; en P3.3 se retiró `CAMERA` del manifiesto hasta que se implemente la captura y el almacenamiento de fotos de informes. `FLAG_SECURE` protege las pantallas sensibles (listado y detalle) frente a capturas y miniaturas del sistema.
 
 La sesión se cifra con AES-256-GCM y una clave de Android Keystore que exige huella al guardar o desbloquear. P3.2 bloquea HTTP y separa la confianza de depuración de la variante de publicación. La publicación configurada usa las CA del sistema y ancla la clave pública del backend y una de reserva. La caché Room sigue legible y la autorización por registro queda pendiente. Usar solo datos ficticios en el laboratorio.
 
@@ -47,16 +47,17 @@ Hace falta un JDK 25, el Android SDK con la plataforma 37 y un emulador o móvil
 
 Tras actualizar desde P2.3, la aplicación elimina los campos de sesión antiguos en claro y pide iniciar sesión de nuevo si todavía no hay una sesión cifrada.
 
-Para abrir un registro desde fuera de la app se puede lanzar `adb shell am start -a android.intent.action.VIEW -d "appsegura://detalle/2" es.uma.seguridad.salud`. Las pruebas instrumentales se ejecutan con `./gradlew :app:connectedDebugAndroidTest` y un emulador conectado.
+Para abrir un registro desde fuera de la app en la variante `debug` instalada en el paso 3 se puede lanzar `adb shell am start -a android.intent.action.VIEW -d "appsegura://detalle/2" es.uma.seguridad.salud.debug` (sin sufijo en `release` y con `.verificacion` en `verificacion`). Las pruebas instrumentales se ejecutan con `./gradlew :app:connectedDebugAndroidTest` y un emulador conectado.
 
-La variante `debug` usa `https://127.0.0.1:8443/` por defecto. `p32LabUrl` permite cambiarla por otra URL HTTPS cuyo host esté en el certificado. `p32LabCa` recibe solo el certificado público de la CA. Los ficheros de claves privadas se usan exclusivamente en el servidor.
+La variante `debug` usa `https://127.0.0.1:8443/` por defecto. `p32LabUrl` permite cambiarla por otra URL HTTPS cuyo host esté en el certificado. `p32LabCa` recibe solo el certificado público de la CA. Las claves privadas de producción se usan exclusivamente en el servidor; la clave TLS de `entrega/P3.3/auditoria/backend/clave.pem` es únicamente una clave de laboratorio para el backend ficticio local del paquete de auditoría (sin incluir la clave privada de la CA).
 
 Para compilar `release` con un backend, indicar juntos `p32ReleaseUrl`, `p32ReleasePinActual`, `p32ReleasePinReserva` y `p32ReleasePinCaducidad` (fecha `AAAA-MM-DD`). Los dos pines son SHA-256 de las claves públicas en formato SPKI y Base64. La compilación sin esas propiedades usa el dominio reservado `appsalud.invalid` y sirve para inspeccionar el artefacto sin servidor configurado. La [verificación de P3.2](docs/p32/VERIFICACION.md) explica cómo probar el anclaje con certificados del laboratorio.
 
 ## Documentación
 
-- [Diseño de seguridad del Bloque III](docs/DISENO_SEGURIDAD.md), con los datos en reposo y en tránsito y el apartado de P3.3 esbozado.
-- [Inventario de datos sensibles actualizado en P3.2](docs/p22/INVENTARIO_DATOS.md).
+- [Diseño de seguridad del Bloque III](docs/DISENO_SEGURIDAD.md), completo (cinco apartados, lista de verificación de 16 puntos y riesgos asumidos).
+- [Memoria del Bloque III](docs/MEMORIA_BLOQUE_3.md), que integra el trabajo grupal de P3.1, P3.2 y P3.3 y la declaración de uso de IA.
+- [Inventario de datos sensibles actualizado hasta P3.3](docs/p22/INVENTARIO_DATOS.md).
 - [Verificación grupal de P3.2](docs/p32/VERIFICACION.md).
 - [Verificación grupal de P3.1](docs/p31/VERIFICACION.md).
 - [Documento de alcance del Bloque II](docs/ALCANCE.md), como referencia histórica.
