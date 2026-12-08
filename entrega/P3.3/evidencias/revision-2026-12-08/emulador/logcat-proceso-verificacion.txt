@@ -1,0 +1,210 @@
+12-08 12:13:38.561  9522  9522 I ud.verificacion: Using CollectorTypeCC GC.
+12-08 12:13:38.872  9522  9522 E ud.verificacion: Not starting debugger since process cannot load the jdwp agent.
+12-08 12:13:39.233  9522  9522 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10200; state: ENABLED
+12-08 12:13:39.233  9522  9522 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10200; state: ENABLED
+12-08 12:13:39.260  9522  9522 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-08 12:13:39.260  9522  9522 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-08 12:13:39.299  9522  9522 D nativeloader: Configuring clns-6 for other apk /data/app/~~6rsF8UEE91WCqmEjPsvkfw==/es.uma.seguridad.salud.verificacion-tqOkMVQLuFeJ1vZcyve8SA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~6rsF8UEE91WCqmEjPsvkfw==/es.uma.seguridad.salud.verificacion-tqOkMVQLuFeJ1vZcyve8SA==/lib/arm64:/data/app/~~6rsF8UEE91WCqmEjPsvkfw==/es.uma.seguridad.salud.verificacion-tqOkMVQLuFeJ1vZcyve8SA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/es.uma.seguridad.salud.verificacion
+12-08 12:13:39.533  9522  9522 V GraphicsEnvironment: Currently set values for:
+12-08 12:13:39.533  9522  9522 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 12:13:39.533  9522  9522 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 12:13:39.534  9522  9522 V GraphicsEnvironment: ANGLE GameManagerService for es.uma.seguridad.salud.verificacion: false
+12-08 12:13:39.534  9522  9522 V GraphicsEnvironment: es.uma.seguridad.salud.verificacion is not listed in per-application setting
+12-08 12:13:39.534  9522  9522 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 12:13:39.711  9522  9606 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-08 12:13:39.711  9522  9606 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 12:13:39.713  9522  9606 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 12:13:39.948  9522  9522 W RESILIENCIA: Firma correcta
+12-08 12:13:40.049  9522  9522 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10200; state: DISABLED
+12-08 12:13:40.075  9522  9522 W OpenGLRenderer: Unknown dataspace 0
+12-08 12:13:40.179  9522  9522 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-08 12:13:40.215  9522  9522 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10200; state: ENABLED
+12-08 12:13:40.443  9522  9522 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10200; state: ENABLED
+12-08 12:13:40.464  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:13:40.464  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:13:40.535  9522  9603 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-08 12:13:40.535  9522  9603 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 12:13:40.784  9522  9603 I Gralloc4: mapper 4.x is not supported
+12-08 12:13:40.795  9522  9603 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-08 12:13:41.044  9522  9522 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+12-08 12:13:41.053  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:c336ca36: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:41.053  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:13:41.053  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:c336ca36: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+12-08 12:13:41.053  9522  9566 I OpenGLRenderer: Davey! duration=1365ms; Flags=1, FrameTimelineVsyncId=140652, IntendedVsync=1551806575464, Vsync=1552306575444, InputEventId=0, HandleInputStart=1552319653572, AnimationStart=1552319654239, PerformTraversalsStart=1552319772739, DrawStart=1552972599198, FrameDeadline=1551823242130, FrameInterval=1552316968614, FrameStartTime=16666666, SyncQueued=1552986043906, SyncStart=1552989379156, IssueDrawCommandsStart=1552990930906, SwapBuffers=1553137149114, FrameCompleted=1553175903364, DequeueBufferDuration=1959, QueueBufferDuration=981583, GpuCompleted=1553175903364, SwapBuffersCompleted=1553141238406, DisplayPresentTime=0, CommandSubmissionCompleted=1553137149114, 
+12-08 12:13:41.102  9522  9566 I OpenGLRenderer: Davey! duration=866ms; Flags=0, FrameTimelineVsyncId=141043, IntendedVsync=1552339908776, Vsync=1553173242076, InputEventId=0, HandleInputStart=1553182144364, AnimationStart=1553182144656, PerformTraversalsStart=1553191345823, DrawStart=1553191385906, FrameDeadline=1553206575408, FrameInterval=1553181980781, FrameStartTime=16666666, SyncQueued=1553193188573, SyncStart=1553193420364, IssueDrawCommandsStart=1553193599864, SwapBuffers=1553194583114, FrameCompleted=1553206901698, DequeueBufferDuration=1708, QueueBufferDuration=157959, GpuCompleted=1553206901698, SwapBuffersCompleted=1553195706739, DisplayPresentTime=0, CommandSubmissionCompleted=1553194583114, 
+12-08 12:13:41.107  9522  9522 I AssistStructure: Flattened final assist data: 652 bytes, containing 1 windows, 4 views
+12-08 12:13:41.328  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:d28de884: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:41.385  9522  9522 D InputMethodManager: showSoftInput() view=b5{90175cb VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:42.303  9522  9603 D EGL_emulation: app_time_stats: avg=117.54ms min=1.85ms max=471.23ms count=10
+12-08 12:13:43.315  9522  9603 D EGL_emulation: app_time_stats: avg=506.00ms min=500.66ms max=511.34ms count=2
+12-08 12:13:44.803  9522  9603 D EGL_emulation: app_time_stats: avg=496.09ms min=490.04ms max=507.66ms count=3
+12-08 12:13:45.121  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:13:45.121  9522  9522 D Autofill Status: 
+12-08 12:13:45.121  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:13:45.121  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:13:45.121  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:13:45.121  9522  9522 D Autofill Status: 
+12-08 12:13:45.121  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:13:45.121  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:13:45.121  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:13:45.121  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:13:45.868  9522 10061 D ProfileInstaller: Installing profile for es.uma.seguridad.salud.verificacion
+12-08 12:13:46.305  9522  9603 D EGL_emulation: app_time_stats: avg=500.44ms min=499.66ms max=501.60ms count=3
+12-08 12:13:47.310  9522  9603 D EGL_emulation: app_time_stats: avg=502.50ms min=498.63ms max=506.37ms count=2
+12-08 12:13:48.321  9522  9603 D EGL_emulation: app_time_stats: avg=505.61ms min=499.52ms max=511.69ms count=2
+12-08 12:13:49.336  9522  9603 D EGL_emulation: app_time_stats: avg=507.57ms min=502.53ms max=512.61ms count=2
+12-08 12:13:49.426  9522  9554 I ud.verificacion: Background concurrent copying GC freed 133962(4382KB) AllocSpace objects, 6(200KB) LOS objects, 49% free, 3746KB/7493KB, paused 32us,11us total 108.764ms
+12-08 12:13:49.431  9522  9556 W System  : A resource failed to call release. 
+12-08 12:13:50.820  9522  9603 D EGL_emulation: app_time_stats: avg=494.70ms min=486.60ms max=499.94ms count=3
+12-08 12:13:51.837  9522  9603 D EGL_emulation: app_time_stats: avg=508.04ms min=493.67ms max=522.42ms count=2
+12-08 12:13:53.336  9522  9603 D EGL_emulation: app_time_stats: avg=499.75ms min=498.99ms max=500.56ms count=3
+12-08 12:13:54.337  9522  9603 D EGL_emulation: app_time_stats: avg=500.64ms min=499.82ms max=501.47ms count=2
+12-08 12:13:55.395  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:6c54403d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:55.395  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:13:55.401  9522  9522 D InputMethodManager: showSoftInput() view=b5{90175cb VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:55.461  9522  9603 D EGL_emulation: app_time_stats: avg=562.08ms min=501.78ms max=622.37ms count=2
+12-08 12:13:55.470  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:df63ee92: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:13:55.470  9522  9522 D InputMethodManager: showSoftInput() view=b5{90175cb VFED..... .F...... 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:13:55.950  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:99be1a23: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:55.950  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:13:55.950  9522  9522 D InputMethodManager: showSoftInput() view=b5{90175cb VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:13:55.976  9522  9522 I AssistStructure: Flattened final assist data: 652 bytes, containing 1 windows, 4 views
+12-08 12:13:55.986  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:156f834b: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:13:55.986  9522  9522 D InputMethodManager: showSoftInput() view=b5{90175cb VFED..... .F...... 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:13:56.531  9522  9603 D EGL_emulation: app_time_stats: avg=44.23ms min=1.21ms max=307.50ms count=18
+12-08 12:13:56.949  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:13:56.949  9522  9522 D Autofill Status: 
+12-08 12:13:56.949  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:13:56.949  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:13:56.949  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:13:56.949  9522  9522 D Autofill Status: 
+12-08 12:13:56.949  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:13:56.949  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:13:56.949  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:13:56.949  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:13:57.759  9522  9522 I ImeTracker: com.google.android.apps.nexuslauncher:f9284659: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 12:13:58.414  9522  9522 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5afa3a7
+12-08 12:13:58.546  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:170409e7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-08 12:13:58.546  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:170409e7: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-08 12:14:14.030  9522  9522 W RESILIENCIA: Firma correcta
+12-08 12:14:14.246  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:14:14.246  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:14:14.302  9522  9603 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-08 12:14:14.303  9522  9603 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 12:14:14.534  9522  9603 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-08 12:14:14.710  9522  9522 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-08 12:14:17.887  9522  9603 D EGL_emulation: app_time_stats: avg=1059.70ms min=24.02ms max=3038.15ms count=3
+12-08 12:14:23.043  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:4a253758: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:14:23.043  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:14:23.043  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:14:23.048  9522  9522 I AssistStructure: Flattened final assist data: 652 bytes, containing 1 windows, 4 views
+12-08 12:14:23.048  9522  9603 D EGL_emulation: app_time_stats: avg=5160.92ms min=5160.92ms max=5160.92ms count=1
+12-08 12:14:23.053  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:c9bc6bda: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:14:23.053  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:14:23.186  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:14:23.186  9522  9522 D Autofill Status: 
+12-08 12:14:23.186  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:14:23.186  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:14:23.186  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:14:23.186  9522  9522 D Autofill Status: 
+12-08 12:14:23.186  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:14:23.186  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:14:23.186  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:14:23.186  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:14:24.088  9522  9603 D EGL_emulation: app_time_stats: avg=64.75ms min=5.83ms max=517.84ms count=15
+12-08 12:14:24.224  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:6f1e01d0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:14:24.224  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:14:24.224  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:14:24.228  9522  9522 I AssistStructure: Flattened final assist data: 652 bytes, containing 1 windows, 4 views
+12-08 12:14:24.238  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:fcac81d6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:14:24.244  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F...... 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:14:24.296  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:14:24.296  9522  9522 D Autofill Status: 
+12-08 12:14:24.296  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:14:24.296  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:14:24.296  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:14:24.296  9522  9522 D Autofill Status: 
+12-08 12:14:24.296  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:14:24.296  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:14:24.296  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:14:24.296  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:14:25.239  9522  9603 D EGL_emulation: app_time_stats: avg=67.91ms min=7.34ms max=502.88ms count=16
+12-08 12:14:26.656  9522  9603 D EGL_emulation: app_time_stats: avg=64.42ms min=3.04ms max=501.85ms count=19
+12-08 12:14:27.671  9522  9603 D EGL_emulation: app_time_stats: avg=507.67ms min=497.45ms max=517.90ms count=2
+12-08 12:14:29.169  9522  9603 D EGL_emulation: app_time_stats: avg=499.26ms min=498.97ms max=499.42ms count=3
+12-08 12:14:30.170  9522  9603 D EGL_emulation: app_time_stats: avg=500.43ms min=489.65ms max=511.21ms count=2
+12-08 12:14:31.670  9522  9603 D EGL_emulation: app_time_stats: avg=499.87ms min=499.51ms max=500.41ms count=3
+12-08 12:14:32.632  9522 11862 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-08 12:14:32.751  9522  9603 D EGL_emulation: app_time_stats: avg=360.37ms min=120.39ms max=499.92ms count=3
+12-08 12:14:32.825  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:c8751eeb: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-08 12:14:32.825  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:c8751eeb: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 12:14:41.486  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:14:41.486  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:14:41.508  9522  9603 D EGL_emulation: app_time_stats: avg=2183.79ms min=7.41ms max=8672.84ms count=4
+12-08 12:14:42.073  9522  9522 I ImeTracker: com.android.systemui:ae56d6d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 12:14:42.556  9522  9603 D EGL_emulation: app_time_stats: avg=24.82ms min=3.32ms max=135.30ms count=25
+12-08 12:14:47.486  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:14:47.486  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:14:47.636  9522  9603 D EGL_emulation: app_time_stats: avg=2492.79ms min=20.18ms max=4965.40ms count=2
+12-08 12:14:47.656  9522  9556 W System  : A resource failed to call release. 
+12-08 12:14:47.657  9522  9556 W System  : A resource failed to call release. 
+12-08 12:14:47.657  9522  9556 W System  : A resource failed to call release. 
+12-08 12:14:47.657  9522  9556 W System  : A resource failed to call release. 
+12-08 12:14:55.729  9522 11862 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-08 12:14:55.748  9522  9603 D EGL_emulation: app_time_stats: avg=8112.81ms min=8112.81ms max=8112.81ms count=1
+12-08 12:15:04.270  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:15:04.270  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:15:04.283  9522  9603 D EGL_emulation: app_time_stats: avg=214.84ms min=0.72ms max=7585.51ms count=38
+12-08 12:15:04.300  9522 11862 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-08 12:15:16.675  9522  9603 D EGL_emulation: app_time_stats: avg=432.81ms min=0.76ms max=11651.13ms count=28
+12-08 12:15:20.804  9522  9603 D EGL_emulation: app_time_stats: avg=127.19ms min=9.51ms max=3364.16ms count=30
+12-08 12:15:25.079  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:95833445: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:15:25.079  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:15:25.079  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:15:25.084  9522  9522 I AssistStructure: Flattened final assist data: 652 bytes, containing 1 windows, 4 views
+12-08 12:15:25.084  9522  9603 D EGL_emulation: app_time_stats: avg=2135.53ms min=6.04ms max=4265.02ms count=2
+12-08 12:15:25.088  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:5bde7712: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:15:25.088  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:15:25.296  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:15:25.296  9522  9522 D Autofill Status: 
+12-08 12:15:25.296  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:15:25.296  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:15:25.296  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:15:25.296  9522  9522 D Autofill Status: 
+12-08 12:15:25.296  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:15:25.296  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:15:25.296  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:15:25.296  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:15:25.316  9522  9556 W System  : A resource failed to call release. 
+12-08 12:15:26.104  9522  9603 D EGL_emulation: app_time_stats: avg=73.94ms min=7.60ms max=499.20ms count=13
+12-08 12:15:26.188  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:a4e714b9: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:15:26.188  9522  9522 D InsetsController: show(ime(), fromIme=false)
+12-08 12:15:26.188  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-08 12:15:26.193  9522  9522 I AssistStructure: Flattened final assist data: 656 bytes, containing 1 windows, 4 views
+12-08 12:15:26.195  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:a69fb069: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-08 12:15:26.195  9522  9522 D InputMethodManager: showSoftInput() view=b5{a51ea VFED..... .F....ID 0,0-1080,2209 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-08 12:15:26.209  9522  9522 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-08 12:15:26.209  9522  9522 D Autofill Status: 
+12-08 12:15:26.209  9522  9522 D Autofill Status: Did you set up autofill?
+12-08 12:15:26.209  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-08 12:15:26.209  9522  9522 D Autofill Status: 2. Pick a service
+12-08 12:15:26.209  9522  9522 D Autofill Status: 
+12-08 12:15:26.209  9522  9522 D Autofill Status: Did you add an account?
+12-08 12:15:26.209  9522  9522 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-08 12:15:26.209  9522  9522 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-08 12:15:26.209  9522  9522 D Autofill Status: 3. Add your account
+12-08 12:15:27.204  9522  9603 D EGL_emulation: app_time_stats: avg=57.59ms min=2.82ms max=499.54ms count=17
+12-08 12:15:28.303  9522  9603 D EGL_emulation: app_time_stats: avg=151.13ms min=1.52ms max=499.72ms count=7
+12-08 12:15:28.310  9522 11862 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-08 12:15:28.336  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:ab084108: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-08 12:15:28.337  9522  9522 I ImeTracker: es.uma.seguridad.salud.verificacion:ab084108: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 12:15:37.802  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:15:37.802  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:15:37.812  9522  9603 D EGL_emulation: app_time_stats: avg=4754.75ms min=29.43ms max=9480.08ms count=2
+12-08 12:15:38.012  9522  9522 I ImeTracker: com.android.systemui:fbf8658f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 12:15:40.742  9522  9522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-08 12:15:40.742  9522  9522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-08 12:15:40.766  9522  9603 D EGL_emulation: app_time_stats: avg=84.14ms min=1.62ms max=2013.21ms count=31
+12-08 12:15:42.862  9522 11862 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-08 12:15:42.871  9522  9603 D EGL_emulation: app_time_stats: avg=2105.08ms min=2105.08ms max=2105.08ms count=1
+12-08 12:15:48.228  9522  9603 D EGL_emulation: app_time_stats: avg=122.30ms min=3.02ms max=4424.14ms count=41
