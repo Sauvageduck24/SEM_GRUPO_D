@@ -1,15 +1,17 @@
-P3.3_profesor.zip SHA-256 e857f1ad0cc56620bb99249d73c36d5c0a59062c4aeab36ad7898e463fbc04b6, 4538325 bytes, 196 entradas
+P3.3_profesor.zip SHA-256 3b17ce5b13feb71bbd6eaf3151e3ceb92826298c397b948f0a046cb5152adf0f, 4539701 bytes, 196 entradas
 Descomprimido con unzip en macOS 26 el 08-12-2026
 Raíz: LEEME.txt P3.3_auditoria.zip SaludApp evidencias 
 Entradas __MACOSX, .DS_Store, .jks, claves*.properties o local.properties: 0
 SaludApp/gradlew: -rwxr-xr-x, POSIX shell script text executable, Unicode text, UTF-8 text, retornos de carro: 0
 SaludApp/gradlew.bat: DOS batch file text, ASCII text, with CRLF line terminators
 SaludApp/ frente a git archive de bloque-III (33bec22): 0 diferencias aparte de gradlew.bat; gradlew.bat solo cambia en CRLF: sí
-Código y APK separados: APK dentro de SaludApp/: 0
-P3.3_auditoria.zip anidado SHA-256 82c87861f65ec54c88058c04752567a54f8beca72ca2f4ca7f1ed52bbed60ce1, igual al de entrega/P3.3 del repositorio: sí
+APK dentro de SaludApp/: 0
+P3.3_auditoria.zip anidado SHA-256 e2f4c639fd2a2b856ca02b7447663dcd210f18adb6c22538471183aad389dedb, igual al de entrega/P3.3 del repositorio: sí
 Contenido del anidado: Diseno_de_seguridad.pdf Puesta_en_marcha.pdf SaludApp-release.apk SaludApp-verificacion.apk backend/backend_salud.py backend/ca.pem backend/cert.pem backend/clave.pem backend/servidor.py 
 36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77  SaludApp-release.apk
 06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a  SaludApp-verificacion.apk
 Diseno_de_seguridad.pdf igual al del repositorio
 Puesta_en_marcha.pdf igual al del repositorio
-Este archivo y la versión de compilacion-desde-zip.txt que cita el SHA-256 del ZIP solo están en el repositorio, porque no pueden ir dentro del ZIP cuyo resumen recogen. La copia de compilacion-desde-zip.txt dentro del ZIP corresponde a una compilación anterior del mismo SaludApp/, idéntico byte a byte.
+backend/ igual byte a byte al del paquete probado por HTTPS
+evidencias/ igual a entrega/P3.3/evidencias del repositorio salvo zip-profesor.txt: 0 diferencias
+Este archivo y la versión de compilacion-desde-zip.txt que cita este SHA-256 solo están en el repositorio, porque no pueden ir dentro del ZIP cuyo resumen recogen. La copia de compilacion-desde-zip.txt que va dentro del ZIP corresponde a una compilación anterior del mismo SaludApp/, idéntico byte a byte.
