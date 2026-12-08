@@ -1,0 +1,25 @@
+Recorrido de la guía de puesta en marcha con el paquete final (P3.3_profesor.zip, SHA-256 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7)
+Fecha: 08-12-2026, 12:13-12:16 (hora de Madrid)
+Entorno: macOS 26 con Python 3.15; emulador sem_p21_david_api34, Android 14 (API 34), con PIN y una huella registrada.
+Backend: backend/ de P3.3_auditoria.zip extraído del ZIP final, arrancado con los comandos de macOS de la guía (PUERTO=8443, CERT y CLAVE de backend/) y redirigido con adb reverse tcp:8443 tcp:8443.
+Control del emulador: adb (input y uiautomator) y capturas con la consola del emulador, porque la herramienta de dispositivos de T3 Code no respondía.
+
+Variante de verificación (es.uma.seguridad.salud.verificacion, SHA-256 06f896a8…5ad26a), instalada desde cero:
+01  adb shell am start -n es.uma.seguridad.salud.verificacion/es.uma.seguridad.salud.MainActivity -> pantalla Acceso
+02  ana / Practica2024 escritos
+03  Entrar -> "Proteger tu sesión" con el botón Confirmar
+04  Confirmar -> diálogo de huella "Proteger tu sesión / Tu sesión se guardará cifrada"
+05  adb emu finger touch 1 -> "Mis registros de salud", "Pulsa Recargar para cargar los datos"
+06  Recargar -> "Antecedente de prueba" y "Consulta de prueba"
+07  Consulta de prueba -> "Registro de salud 2", "Cita ficticia introducida manualmente.", 2026-11-02
+    Volver -> listado; Salir -> Acceso
+09  luis / Practica2024, Entrar, Confirmar, huella, Recargar -> solo "Informe de prueba"; Salir -> Acceso
+Resultado: correcto en todos los pasos.
+
+Logcat completo de la sesión (adb logcat -d, 46.750 líneas de todo el sistema): 0 coincidencias de Practica2024, "Bearer ", títulos o contenidos de los registros. El proceso de la app (pid 9522) escribió 210 líneas, guardadas en logcat-proceso-verificacion.txt; la única de la app es RESILIENCIA "Firma correcta" y no aparecen los nombres de usuario.
+
+Variante de publicación (es.uma.seguridad.salud, SHA-256 36e8815d…2a3c77):
+10  adb shell am start -n es.uma.seguridad.salud/.MainActivity -> Status ok, pantalla Acceso; logcat: W RESILIENCIA: Firma correcta
+No se intentó iniciar sesión, porque apunta a https://appsalud.invalid/.
+
+Las capturas se hicieron desde la consola del emulador, que lee la imagen de la pantalla del lado del anfitrión, así que no sirven para valorar FLAG_SECURE.

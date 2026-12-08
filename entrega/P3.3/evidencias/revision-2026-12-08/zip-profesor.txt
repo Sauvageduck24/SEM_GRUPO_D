@@ -1,4 +1,4 @@
-P3.3_profesor.zip SHA-256 68d7645250839d59bf9605691c86a599bb430c0400e0de1a631df84f30cba9c7, 4539763 bytes, 196 entradas
+P3.3_profesor.zip SHA-256 de8415ff495e5845991e9025408a0159490caab878b0e63875c21d8a700acf31, 4883195 bytes, 207 entradas
 Descomprimido con unzip en macOS 26 el 08-12-2026
 Raíz: LEEME.txt P3.3_auditoria.zip SaludApp evidencias 
 Entradas __MACOSX, .DS_Store, .jks, claves*.properties o local.properties: 0
@@ -6,7 +6,7 @@ SaludApp/gradlew: -rwxr-xr-x, POSIX shell script text executable, Unicode text, 
 SaludApp/gradlew.bat: DOS batch file text, ASCII text, with CRLF line terminators
 SaludApp/ frente a git archive de bloque-III (33bec22): 0 diferencias aparte de gradlew.bat; gradlew.bat solo cambia en CRLF: sí
 APK dentro de SaludApp/: 0
-P3.3_auditoria.zip anidado SHA-256 1e07dec3eb5a249e0ac02b76237b2e46ee5745b4ed0771c050de418acc43704f, igual al de entrega/P3.3 del repositorio: sí
+P3.3_auditoria.zip anidado SHA-256 096fabeaa8da65651c018c9193e8053befc873c6e0ce02e43a54733b785b66f8, igual al de entrega/P3.3 del repositorio: sí
 Contenido del anidado: Diseno_de_seguridad.pdf Puesta_en_marcha.pdf SaludApp-release.apk SaludApp-verificacion.apk backend/backend_salud.py backend/ca.pem backend/cert.pem backend/clave.pem backend/servidor.py 
 36e8815d9afc0a91fb584cbc97dae9f56526b29217ac9e5b7f65dd20792a3c77  SaludApp-release.apk
 06f896a844fa388cd1ac0ea13188e42f70ef618e890ab25aec48afedff5ad26a  SaludApp-verificacion.apk
@@ -15,3 +15,4 @@ Puesta_en_marcha.pdf igual al del repositorio
 backend/ igual byte a byte al del paquete probado por HTTPS
 evidencias/ igual a entrega/P3.3/evidencias del repositorio salvo zip-profesor.txt: 0 diferencias
 Este archivo y la versión de compilacion-desde-zip.txt que cita este SHA-256 solo están en el repositorio, porque no pueden ir dentro del ZIP cuyo resumen recogen. La copia de compilacion-desde-zip.txt que va dentro del ZIP corresponde a una compilación anterior del mismo SaludApp/, idéntico byte a byte.
+El recorrido de emulador/recorrido.txt se hizo con el paquete anterior (SHA-256 68d76452…), que solo difería en los dos PDF: los APK y backend/ son los mismos byte a byte.

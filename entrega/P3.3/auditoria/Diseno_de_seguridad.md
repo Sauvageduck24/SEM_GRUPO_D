@@ -46,7 +46,7 @@ La tabla indica en qué APK se comprobó cada punto, porque el de publicación y
 | Reenvío de Intents | No aplica | Se extrae el id y se navega dentro de la app sin reenviar el Intent recibido. |
 | PendingIntent inmutable y explícito | No aplica | El código de la app no crea PendingIntent. |
 | Copias de seguridad | Verificado en los dos APK | allowBackup=false y reglas antiguas y nuevas que excluyen preferencias y bases de datos. No hemos probado una restauración. |
-| Registros sin datos sensibles | Evidencia parcial | El recorrido de acceso, listado y detalle se hizo con verificación y el extracto de logcat guardado solo contiene la línea RESILIENCIA “Firma correcta”, sin constar el filtro usado, así que falta revisar el logcat completo durante un recorrido. En publicación solo se observó el arranque sin sesión. |
+| Registros sin datos sensibles | Probado en verificación | En el recorrido del 08-12-2026 con ana y luis, el logcat completo no contenía la contraseña, el token ni los registros, y la app solo escribió RESILIENCIA “Firma correcta”. En publicación solo se observó el arranque sin sesión. |
 | Pantallas sensibles en recientes | Probado | La miniatura de AppSalud en recientes sale en negro. La captura no indica la variante. |
 | Portapapeles y notificaciones | No aplica | La app no copia datos ni publica notificaciones. |
 | Dependencias fijas e inventariadas | Verificado | Inventario de releaseRuntimeClasspath con las transitivas. El catálogo de versiones no usa rangos dinámicos. |

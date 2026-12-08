@@ -36,4 +36,4 @@ SHA-256 de SaludApp-verificacion.apk
 
 Para terminar, detén Python con Ctrl+C y ejecuta `adb reverse --remove tcp:8443`.
 
-El 07-12-2026, al preparar la entrega, se recorrió con el APK de verificación en un emulador el acceso, el listado, el detalle y la salida. El 08-12-2026 se arrancó en macOS el backend de este paquete y se comprobó por HTTPS, validando con `backend/ca.pem`, el acceso y el listado de `ana` y `luis` y el detalle 2 de `ana`, y los dos APK se instalaron en un emulador Android 14, aunque el recorrido dentro de la app no se pudo observar y queda pendiente que alguien que no ha escrito la guía la siga entera.
+El 07-12-2026, al preparar la entrega, se recorrió con el APK de verificación en un emulador el acceso, el listado, el detalle y la salida. El 08-12-2026 se volvió a seguir esta guía en macOS con el paquete final, en un emulador Android 14 con PIN y huella, y con `ana` se completaron el acceso, Confirmar, la huella, Recargar y el detalle de “Consulta de prueba”, `luis` vio solo “Informe de prueba” y el APK de publicación arrancó en la pantalla de acceso.
