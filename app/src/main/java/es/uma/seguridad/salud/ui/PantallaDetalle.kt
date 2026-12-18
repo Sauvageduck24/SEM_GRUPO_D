@@ -1,43 +1,31 @@
 package es.uma.seguridad.salud.ui
 
+import androidx.compose.animation.*
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.*
 import es.uma.seguridad.salud.modelo.*
 
-/* ==========================================================================
-   PANTALLA DE DETALLE
-   Teoría: sesión 2.5 (Compose, elevación de estado y navegación).
+@Composable
+internal fun Cargando() {
+    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
+}
 
-   Esta pantalla SE ENTREGA HECHA, igual que las demás pantallas del proyecto
-   base. El motivo es el mismo que en P2.2: lo que se evalúa en esta asignatura
-   no es tu destreza con Compose, sino lo que seas capaz de demostrar sobre la
-   aplicación. Construir una pantalla más no te enseñaría nada nuevo sobre
-   seguridad; en cambio, lo que esta pantalla NO hace sí va a enseñarte bastante
-   dentro de un rato.
+@Composable
+internal fun Fallo(motivo: MotivoError, reintentar: () -> Unit) {
+    Column(Modifier.padding(24.dp)) {
+        Text(textoDeError(motivo), color = MaterialTheme.colorScheme.error)
+        TextButton(onClick = reintentar) { Text("Reintentar") }
+    }
+}
 
-   Léela buscando una ausencia concreta: aquí no hay ni una sola comprobación
-   de sesión. No se pregunta si hay token, ni si el elemento es tuyo, ni si
-   deberías estar viendo esto. Eso no es un descuido ni una simplificación
-   didáctica: es como se escriben las pantallas en un proyecto real, y es
-   correcto que sea así. En el paso 4 comprobarás quién te detiene de verdad.
-   ========================================================================== */
-
-/**
- * Muestra un elemento concreto.
- *
- * Aplica la elevación de estado de la sesión 2.5: el composable NO guarda el
- * elemento ni sabe de dónde sale. Recibe un estado y dos funciones, y se limita
- * a dibujar. Toda la lógica vive en el modelo de vista y en el repositorio.
- *
- * Fíjate en los parámetros: `id` es una referencia, no contenido. Por la ruta
- * de navegación viaja el identificador y nada más, que es la regla 2.5.3.
- */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaDetalle(
     id: Int,
@@ -45,83 +33,33 @@ fun PantallaDetalle(
     onCargar: (Int) -> Unit,
     onVolver: () -> Unit
 ) {
-
-    /*
-     * LaunchedEffect lanza la carga UNA vez por cada valor distinto de `id`, pero el trabajo iniciado vive en viewModelScope.
-     * Salir de esta pantalla no cancela por sí solo esa petición. Es la
-     * concurrencia estructurada de la sesión 2.4.5 aplicada a la interfaz: si
-     * escribieras onCargar(id) suelto en el cuerpo del composable, se lanzaría
-     * una petición en cada redibujado.
-     *
-     * Consecuencia que importa para el paso 3: basta con que esta pantalla se
-     * abra para que la aplicación pida el elemento al servidor. Nadie tiene que
-     * pulsar nada.
-     */
     LaunchedEffect(id) { onCargar(id) }
-
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Registro de salud $id") },
-                navigationIcon = {
-                    TextButton(onClick = onVolver) { Text("Volver") }
-                }
-            )
-        }
-    ) { relleno ->
-        Box(
-            modifier = Modifier.fillMaxSize().padding(relleno),
-            contentAlignment = Alignment.Center
-        ) {
-            /*
-             * El when cubre las cuatro variantes de la interfaz sellada y NO
-             * lleva else. Si mañana añades un estado nuevo a EstadoUi, el
-             * compilador se parará aquí y te obligará a decidir qué se muestra.
-             * Compara esto con el when de PantallaLogin.kt, que sí tiene un
-             * else: allí un estado nuevo pasaría desapercibido.
-             */
-            val estadoActual = if (estado is EstadoUi.Exito && estado.datos.id != id) {
-                EstadoUi.Cargando
-            } else {
-                estado
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Box {
+            Paisaje(196.dp)
+            TextButton(onClick = onVolver, modifier = Modifier.statusBarsPadding().padding(12.dp),
+                colors = ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                Text("Volver", Modifier.padding(horizontal = 8.dp))
             }
-            when (estadoActual) {
-                is EstadoUi.Reposo -> CircularProgressIndicator()
-                is EstadoUi.Cargando -> CircularProgressIndicator()
-
-                is EstadoUi.Error -> Text(
-                    text = mensajeDeError(estadoActual.motivo),
-                    color = MaterialTheme.colorScheme.error
-                )
-
-                is EstadoUi.Exito -> Column(
-                    modifier = Modifier.fillMaxSize().padding(24.dp)
-                ) {
-                    Text(estadoActual.datos.titulo, style = MaterialTheme.typography.titleLarge)
-                    Spacer(Modifier.height(12.dp))
-                    Text(estadoActual.datos.contenido, style = MaterialTheme.typography.bodyLarge)
-                    Spacer(Modifier.height(12.dp))
-                    Text(estadoActual.datos.fecha, style = MaterialTheme.typography.labelMedium)
+        }
+        when (estado) {
+            EstadoUi.Reposo, EstadoUi.Cargando -> Cargando()
+            is EstadoUi.Error -> Fallo(estado.motivo) { onCargar(id) }
+            is EstadoUi.Exito -> if (estado.datos.id != id) Cargando() else {
+                val dato = estado.datos
+                val entrada = remember(id) { MutableTransitionState(false).apply { targetState = true } }
+                AnimatedVisibility(entrada, enter = fadeIn() + slideInVertically { it / 8 }) {
+                    Column(Modifier.padding(horizontal=28.dp).offset(y=(-36).dp)) {
+                        Documento(dato, 68.dp)
+                        Spacer(Modifier.height(24.dp))
+                        Text(fechaLarga(dato.fecha), color = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.height(8.dp))
+                        Titulo(dato.titulo)
+                        HorizontalDivider(Modifier.padding(vertical=24.dp))
+                        Text(dato.contenido, fontSize=18.sp, lineHeight=30.sp)
+                    }
                 }
             }
         }
     }
-}
-
-/**
- * Traduce el motivo del error a un texto para la persona que usa la aplicación.
- *
- * Igual que en PantallaLogin.kt, el mensaje no revela detalles internos: ni
- * direcciones de servidor, ni rutas, ni trazas de excepciones (sesión 2.4.5).
- *
- * PARA EL CUADERNO: cuando en el paso 4 abras esta pantalla sin haber iniciado
- * sesión, aquí aparecerá uno de estos cuatro mensajes. Anota CUÁL, porque te
- * dice exactamente qué capa de la aplicación te ha detenido, y esa es la
- * pregunta central de la práctica de hoy.
- */
-private fun mensajeDeError(motivo: MotivoError): String = when (motivo) {
-    MotivoError.SinConexion -> "No se ha podido conectar. Inténtalo de nuevo."
-    MotivoError.CredencialesNoValidas -> "Usuario o contraseña incorrectos."
-    MotivoError.SesionCaducada -> "La sesión ha caducado. Vuelve a entrar."
-    MotivoError.Desconocido -> "Ha ocurrido un error. Inténtalo de nuevo."
 }
