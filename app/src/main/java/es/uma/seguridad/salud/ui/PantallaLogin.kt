@@ -10,55 +10,35 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
 import es.uma.seguridad.salud.modelo.*
 
 @Composable
-internal fun tintaPaisaje() =
-    if (MaterialTheme.colorScheme.surface.luminance() < .4f) Color.White else Color(0xff073c34)
-
-@Composable
 internal fun Marca() {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        val tinta = tintaPaisaje()
-        Canvas(Modifier.size(28.dp)) {
-            repeat(4) { i ->
-                rotate(90f*i) {
-                    drawRoundRect(tinta,size = size*.46f,
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.width*.17f))
-                }
-            }
-        }
-        Text("JADE Salud", fontSize = 19.sp, letterSpacing = (-.6).sp,
-            fontWeight = FontWeight.SemiBold, color = tinta)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Simbolo(Modifier.size(30.dp))
+        Text("JADE Salud", fontSize = 21.sp, letterSpacing = (-.8).sp, fontWeight = FontWeight.Bold)
     }
 }
 
 @Composable
 internal fun Titulo(texto: String) {
-    Text(texto, fontFamily = FontFamily.Serif, fontSize = 36.sp, lineHeight = 42.sp,
+    Text(texto, fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 38.sp,
         letterSpacing = (-1).sp, color = MaterialTheme.colorScheme.onSurface)
 }
 
 @Composable
-internal fun Acceso(titulo: String, contenido: @Composable ColumnScope.() -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize().imePadding()) {
-        val alto = (maxHeight * .36f).coerceIn(164.dp, 360.dp)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            Box {
-                Paisaje(alto)
-                Box(Modifier.statusBarsPadding().padding(24.dp)) { Marca() }
-            }
-            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().navigationBarsPadding()
-                .padding(horizontal = 28.dp, vertical = 32.dp)) {
+internal fun Acceso(titulo: String, huella: Boolean = false, contenido: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize().fondoJade().imePadding()) {
+        val alto = (maxHeight * .29f).coerceIn(108.dp, 280.dp)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).systemBarsPadding()
+            .padding(vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Marca()
+            Portada(huella, alto)
+            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 24.dp)) {
                 Titulo(titulo)
                 Spacer(Modifier.height(20.dp))
                 contenido()
@@ -70,8 +50,8 @@ internal fun Acceso(titulo: String, contenido: @Composable ColumnScope.() -> Uni
 @Composable
 internal fun Principal(texto: String, activo: Boolean = true, accion: () -> Unit) {
     Button(onClick = accion, enabled = activo, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-        colors = ButtonDefaults.buttonColors(disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
+        colors = ButtonDefaults.buttonColors(disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = .76f),
+            disabledContentColor = MaterialTheme.colorScheme.onPrimary)) {
         Text(texto, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
     }
 }

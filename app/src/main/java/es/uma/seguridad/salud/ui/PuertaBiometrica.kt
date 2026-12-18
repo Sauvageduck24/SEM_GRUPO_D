@@ -203,7 +203,7 @@ internal fun PantallaDePuerta(
     aviso: String?,
     onPulsar: () -> Unit
 ) {
-    Acceso(titulo) {
+    Acceso(titulo, huella = true) {
         Text(explicacion, style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(32.dp))
